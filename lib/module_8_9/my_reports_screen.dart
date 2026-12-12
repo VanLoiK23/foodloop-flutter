@@ -146,8 +146,8 @@ class MyReportsScreen extends StatelessWidget {
                                     ),
                               trailing: StatusBadge(
                                 text: status,
-                                backgroundColor: const Color(0xFFFDE68A),
-                                textColor: const Color(0xFF92400E),
+                                backgroundColor: AppTokens.warningBg,
+                                textColor: AppTokens.warningText,
                               ),
                             ),
 

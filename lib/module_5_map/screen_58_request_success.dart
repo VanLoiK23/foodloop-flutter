@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
+import '../../theme/app_tokens.dart';
 import 'models/food_request_model.dart';
 
 class Screen58RequestSuccess extends StatelessWidget {
@@ -26,7 +27,7 @@ class Screen58RequestSuccess extends StatelessWidget {
                 width: 88,
                 height: 88,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFE8F5E9),
+                  color: AppTokens.brandLight,
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
@@ -115,7 +116,7 @@ class Screen58RequestSuccess extends StatelessWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFF8E1),
+                        color: AppTokens.warningBg,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       alignment: Alignment.center,
@@ -124,7 +125,7 @@ class Screen58RequestSuccess extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFFF57F17),
+                          color: AppTokens.warningText,
                         ),
                       ),
                     ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 
 class SpaceAdd extends StatefulWidget {
   const SpaceAdd({super.key});
@@ -326,7 +327,7 @@ class _SpaceAddState extends State<SpaceAdd> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                          const Text('BẮT ĐẦU TỪ MẪU', style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700, fontSize: 12)),
+                          const Text('BẮT ĐẦU TỪ MẪU', style: TextStyle(color: AppTokens.textSecondary, fontWeight: FontWeight.w700, fontSize: 12)),
                           const SizedBox(height: 12),
                           GridView.count(
                             shrinkWrap: true,
@@ -358,7 +359,7 @@ class _SpaceAddState extends State<SpaceAdd> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                          const Text('THÔNG TIN', style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700, fontSize: 12)),
+                          const Text('THÔNG TIN', style: TextStyle(color: AppTokens.textSecondary, fontWeight: FontWeight.w700, fontSize: 12)),
                           const SizedBox(height: 12),
                           
                           Row(
@@ -406,7 +407,7 @@ class _SpaceAddState extends State<SpaceAdd> {
                             textInputAction: TextInputAction.done,
                             decoration: InputDecoration(
                               hintText: 'Ví dụ: Tủ lạnh phòng ngủ',
-                              hintStyle: const TextStyle(color: AppColors.muted),
+                              hintStyle: const TextStyle(color: AppTokens.textSecondary),
                               filled: true,
                               fillColor: AppColors.surface,
                               border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -429,7 +430,7 @@ class _SpaceAddState extends State<SpaceAdd> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                          const Text('XEM TRƯỚC', style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700, fontSize: 12)),
+                          const Text('XEM TRƯỚC', style: TextStyle(color: AppTokens.textSecondary, fontWeight: FontWeight.w700, fontSize: 12)),
                           const SizedBox(height: 12),
                           Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -461,10 +462,10 @@ class _SpaceAddState extends State<SpaceAdd> {
                                       Container(
                                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                           decoration: BoxDecoration(
-                                              color: AppColors.accent.withOpacity(0.2), // Màu cam nhạt
+                                              color: AppTokens.warningBg,
                                               borderRadius: BorderRadius.circular(12)
                                           ),
-                                          child: const Text('CHƯA CÓ ĐỒ', style: TextStyle(color: AppColors.accent, fontSize: 10, fontWeight: FontWeight.bold))
+                                          child: const Text('CHƯA CÓ ĐỒ', style: TextStyle(color: AppTokens.warningText, fontSize: 10, fontWeight: FontWeight.bold))
                                       )
                                   ]
                               )
@@ -489,10 +490,10 @@ class _SpaceAddState extends State<SpaceAdd> {
                             Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                    color: AppColors.accent.withOpacity(0.2),
+                                    color: AppTokens.warningBg,
                                     shape: BoxShape.circle
                                 ),
-                                child: const Icon(Icons.notifications_active, color: AppColors.accent, size: 16),
+                                child: const Icon(Icons.notifications_active, color: AppTokens.warning, size: 16),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -500,7 +501,7 @@ class _SpaceAddState extends State<SpaceAdd> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                         const Text('Nhắc hạn dùng', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.title)),
-                                        Text('Nhắc trước $remindDays ngày', style: const TextStyle(color: AppColors.accent, fontSize: 12, fontWeight: FontWeight.w600)),
+                                        Text('Nhắc trước $remindDays ngày', style: const TextStyle(color: AppTokens.warningText, fontSize: 12, fontWeight: FontWeight.w600)),
                                     ]
                                 )
                             ),

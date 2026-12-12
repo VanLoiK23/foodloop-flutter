@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../app_theme.dart';
 import '../services/user_session.dart';
+import '../theme/app_tokens.dart';
 
 class MN05Login1 extends StatefulWidget {
   const MN05Login1({super.key});
@@ -83,7 +85,7 @@ await UserSession.saveUserId(userDoc.id);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Đăng nhập thành công!'),
-          backgroundColor: Color(0xFF2E7D32),
+          backgroundColor: AppTokens.brand,
         ),
       );
 
@@ -106,7 +108,7 @@ await UserSession.saveUserId(userDoc.id);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: AppTokens.danger,
       ),
     );
   }
@@ -116,14 +118,7 @@ await UserSession.saveUserId(userDoc.id);
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFFFF8E7),
-              Colors.white,
-            ],
-          ),
+          gradient: AppTheme.pageGradient,
         ),
         child: SafeArea(
           child: SingleChildScrollView(
@@ -140,7 +135,7 @@ await UserSession.saveUserId(userDoc.id);
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: const Color(0xFF831212),
+                        color: AppTokens.brand,
                         width: 1,
                       ),
                       image: const DecorationImage(
@@ -156,7 +151,7 @@ await UserSession.saveUserId(userDoc.id);
                     'Chào mừng trở lại',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Color(0xFF2B3A35),
+                      color: AppTokens.textPrimary,
                       fontSize: 28,
                       fontFamily: 'Inter',
                       fontWeight: FontWeight.w700,
@@ -168,7 +163,7 @@ await UserSession.saveUserId(userDoc.id);
                     'Đăng nhập để tiếp tục sử dụng FoodLoop.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Color(0xFF2B3A35),
+                      color: AppTokens.textPrimary,
                       fontSize: 16,
                       fontFamily: 'Inter',
                       fontWeight: FontWeight.w400,
@@ -183,7 +178,7 @@ await UserSession.saveUserId(userDoc.id);
                     child: Text(
                       'Email',
                       style: TextStyle(
-                        color: Color(0xFF2B3A35),
+                        color: AppTokens.textPrimary,
                         fontSize: 14,
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w500,
@@ -198,7 +193,7 @@ await UserSession.saveUserId(userDoc.id);
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     style: const TextStyle(
-                      color: Color(0xFF2B3A35),
+                      color: AppTokens.textPrimary,
                       fontSize: 16,
                       fontFamily: 'Inter',
                       fontWeight: FontWeight.w600,
@@ -206,7 +201,7 @@ await UserSession.saveUserId(userDoc.id);
                     decoration: InputDecoration(
                       hintText: 'Nhập email của bạn',
                       hintStyle: const TextStyle(
-                        color: Color(0xFF6B7280),
+                        color: AppTokens.textSecondary,
                         fontSize: 16,
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w600,
@@ -225,16 +220,16 @@ await UserSession.saveUserId(userDoc.id);
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(
                           width: 1,
-                          color: Color(0xFF2E7D32),
+                          color: AppTokens.brand,
                         ),
                       ),
                       errorBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(width: 1, color: Colors.red),
+                        borderSide: const BorderSide(width: 1, color: AppTokens.danger),
                       ),
                       focusedErrorBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(width: 1, color: Colors.red),
+                        borderSide: const BorderSide(width: 1, color: AppTokens.danger),
                       ),
                     ),
                     validator: (value) {
@@ -255,7 +250,7 @@ await UserSession.saveUserId(userDoc.id);
                     child: Text(
                       'Password',
                       style: TextStyle(
-                        color: Color(0xFF2B3A35),
+                        color: AppTokens.textPrimary,
                         fontSize: 14,
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w500,
@@ -270,7 +265,7 @@ await UserSession.saveUserId(userDoc.id);
                     controller: _passwordController,
                     obscureText: _obscurePassword,
                     style: const TextStyle(
-                      color: Color(0xFF2B3A35),
+                      color: AppTokens.textPrimary,
                       fontSize: 16,
                       fontFamily: 'Inter',
                       fontWeight: FontWeight.w600,
@@ -278,7 +273,7 @@ await UserSession.saveUserId(userDoc.id);
                     decoration: InputDecoration(
                       hintText: 'Nhập password của bạn',
                       hintStyle: const TextStyle(
-                        color: Color(0xFF6B7280),
+                        color: AppTokens.textSecondary,
                         fontSize: 16,
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w600,
@@ -289,7 +284,7 @@ await UserSession.saveUserId(userDoc.id);
                       suffixIcon: IconButton(
                         icon: Icon(
                           _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                          color: const Color(0xFF6B7280),
+                          color: AppTokens.textSecondary,
                         ),
                         onPressed: () {
                           setState(() {
@@ -308,16 +303,16 @@ await UserSession.saveUserId(userDoc.id);
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(
                           width: 1,
-                          color: Color(0xFF2E7D32),
+                          color: AppTokens.brand,
                         ),
                       ),
                       errorBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(width: 1, color: Colors.red),
+                        borderSide: const BorderSide(width: 1, color: AppTokens.danger),
                       ),
                       focusedErrorBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(width: 1, color: Colors.red),
+                        borderSide: const BorderSide(width: 1, color: AppTokens.danger),
                       ),
                     ),
                     validator: (value) {
@@ -342,7 +337,7 @@ await UserSession.saveUserId(userDoc.id);
                       child: const Text(
                         'Quên mật khẩu?',
                         style: TextStyle(
-                          color: Color(0xFF2E7D32),
+                          color: AppTokens.brand,
                           fontSize: 14,
                           fontFamily: 'Inter',
                           fontWeight: FontWeight.w600,
@@ -360,7 +355,7 @@ await UserSession.saveUserId(userDoc.id);
                     child: ElevatedButton(
                       onPressed: _isLoading ? null : _handleLogin,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2E7D32),
+                        backgroundColor: AppTokens.brand,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
@@ -392,7 +387,7 @@ await UserSession.saveUserId(userDoc.id);
                   // const Text(
                   //   'Hoặc đăng nhập với',
                   //   style: TextStyle(
-                  //     color: Color(0xFF2E7D32),
+                  //     color: AppTokens.brand,
                   //     fontSize: 14,
                   //     fontFamily: 'Inter',
                   //     fontWeight: FontWeight.w600,
@@ -450,7 +445,7 @@ await UserSession.saveUserId(userDoc.id);
   child: const Text(
     'Bạn chưa có tài khoản?',
     style: TextStyle(
-      color: Color(0xFF2E7D32),
+      color: AppTokens.brand,
       fontSize: 14,
       fontFamily: 'Inter',
       fontWeight: FontWeight.w600,

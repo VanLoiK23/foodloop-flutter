@@ -103,7 +103,7 @@ class RescueQRPaymentScreen extends StatelessWidget {
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFE8F5E9),
+                                    color: AppTokens.brandLight,
                                     borderRadius: BorderRadius.circular(6),
                                     border: Border.all(
                                       color: AppTokens.brand,
@@ -159,7 +159,7 @@ class RescueQRPaymentScreen extends StatelessWidget {
                             width: 40,
                             height: 40,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFE8F5E9),
+                              color: AppTokens.brandLight,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Center(

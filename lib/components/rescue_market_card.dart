@@ -35,7 +35,7 @@ class RescueMarketCard extends StatelessWidget {
       width: 56,
       height: 56,
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9),
+        color: AppTokens.brandLight,
         borderRadius: BorderRadius.circular(14),
       ),
       child: const Center(
@@ -145,15 +145,25 @@ class RescueMarketCard extends StatelessWidget {
                     ],
                   ),
 
-                  // Tiết kiệm
+                  // Tiết kiệm (Primary Green soft pill đạt WCAG AA 4.56:1)
                   if (savings != null && savings!.isNotEmpty) ...[
-                    const SizedBox(height: 3),
-                    Text(
-                      savings!,
-                      style: const TextStyle(
-                        fontSize: 13.0,
-                        color: AppTokens.textSecondary,
-                        fontWeight: FontWeight.w500,
+                    const SizedBox(height: 5),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppTokens.brandLight,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        savings!,
+                        style: const TextStyle(
+                          fontSize: 12.0,
+                          color: AppTokens.brand,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],

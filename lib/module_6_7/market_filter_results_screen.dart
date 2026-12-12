@@ -321,7 +321,7 @@ class _MarketFilterResultsScreenState extends State<MarketFilterResultsScreen> {
         vertical: 6.0,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9),
+        color: AppTokens.brandLight,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: AppTokens.brand,
@@ -539,7 +539,7 @@ class _MarketFilterResultsScreenState extends State<MarketFilterResultsScreen> {
       width: 50,
       height: 50,
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9),
+        color: AppTokens.brandLight,
         borderRadius: BorderRadius.circular(12),
       ),
       child: const Center(

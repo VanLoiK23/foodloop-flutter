@@ -3,7 +3,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../app_theme.dart';
 import '../services/user_session.dart';
+import '../theme/app_tokens.dart';
 
 class Screen102SystemPermissions extends StatefulWidget {
   const Screen102SystemPermissions({super.key});
@@ -22,10 +24,9 @@ class _Screen102SystemPermissionsState
   bool _cameraSelected = false;
   bool _locationSelected = false;
 
-  static const Color primaryColor = Color(0xFF2E7D32);
-  static const Color textColor = Color(0xFF2B3A35);
-  static const Color hintColor = Color(0xFF6B7280);
-  static const Color backgroundColor = Color(0xFFFFF8E7);
+  static const Color primaryColor = AppTokens.brand;
+  static const Color textColor = AppTokens.textPrimary;
+  static const Color hintColor = AppTokens.textSecondary;
 
   // =========================
   // THÔNG BÁO
@@ -155,7 +156,7 @@ class _Screen102SystemPermissionsState
         SnackBar(
           content: Text(message),
           backgroundColor:
-              isError ? Colors.red.shade700 : primaryColor,
+              isError ? AppTokens.danger : primaryColor,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -170,14 +171,7 @@ class _Screen102SystemPermissionsState
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              backgroundColor,
-              Colors.white,
-            ],
-          ),
+          gradient: AppTheme.pageGradient,
         ),
         child: SafeArea(
           child: Padding(
@@ -403,14 +397,14 @@ class _Screen102SystemPermissionsState
         padding: const EdgeInsets.all(20),
         decoration: ShapeDecoration(
           color: selected
-              ? const Color(0xFFE8F5E9)
+              ? AppTokens.brandLight
               : Colors.white,
           shape: RoundedRectangleBorder(
             side: BorderSide(
               width: selected ? 2 : 1,
               color: selected
-                  ? const Color(0xFF3E9B6A)
-                  : const Color(0xFFE5E7EB),
+                  ? AppTokens.success
+                  : AppTokens.border,
             ),
             borderRadius: BorderRadius.circular(20),
           ),
@@ -424,7 +418,7 @@ class _Screen102SystemPermissionsState
                   icon,
                   size: 24,
                   color: selected
-                      ? const Color(0xFF3E9B6A)
+                      ? AppTokens.success
                       : textColor,
                 ),
                 const SizedBox(width: 12),
@@ -450,13 +444,13 @@ class _Screen102SystemPermissionsState
                       ? const Icon(
                           Icons.check_circle,
                           key: ValueKey('selected'),
-                          color: Color(0xFF3E9B6A),
+                          color: AppTokens.success,
                           size: 24,
                         )
                       : const Icon(
                           Icons.radio_button_unchecked,
                           key: ValueKey('unselected'),
-                          color: Color(0xFFD1D5DB),
+                          color: AppTokens.textSecondary,
                           size: 24,
                         ),
                 ),
@@ -493,7 +487,7 @@ class _Screen102SystemPermissionsState
       decoration: ShapeDecoration(
         color: active
             ? primaryColor
-            : const Color(0xFFE5E7EB),
+            : AppTokens.border,
         shape: const OvalBorder(),
       ),
     );

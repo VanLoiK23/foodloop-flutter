@@ -1,43 +1,49 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'theme/app_tokens.dart';
 // import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 bool get firebaseReady => Firebase.apps.isNotEmpty;
 
+/// Alias ánh xạ trực tiếp từ [AppTokens] để giữ tương thích cho các module cũ
+/// mà vẫn đảm bảo 1 nguồn Design Tokens duy nhất.
 class AppColors {
-  // --- MÀU CHUẨN THEO MOOD BOARD ---
-  static const brand = Color(0xFF2E7D32);      // Primary: #2E7D32
-  static const accent = Color(0xFFF4B942);     // Accent: #F4B942
-  static const cream = Color(0xFFFFF8E7);      // Background: #FFF8E7
-  static const surface = Color(0xFFFFFFFF);    // Surface: #FFFFFF (Đã sửa lại)
-  static const title = Color(0xFF2B3A35);      // Text Primary: #2B3A35
-  static const gray = Color(0xFF6B7280);       // Text Secondary: #6B7280
-  static const danger = Color(0xFFD64545);     // Danger: #D64545
-  static const greenSoft = Color(0xFF3E9B6A);  // Success: #3E9B6A
+  static const brand = AppTokens.brand;
+  static const accent = AppTokens.accent;
+  static const cream = AppTokens.cream;
+  static const surface = AppTokens.surface;
+  static const title = AppTokens.title;
+  static const gray = AppTokens.textSecondary;
+  static const danger = AppTokens.danger;
+  static const greenSoft = AppTokens.success;
 
-  // --- CÁC MÀU PHỤ TRỢ (Không có trong mood board nhưng đang được dùng trong code) ---
-  static const dangerStrong = Color(0xFFDC2626);
-  static const border = Color(0xFFE2E8F0);
-  static const greenBg = Color(0xFFE8F5E9);
-  static const muted = Color(0xFF9CA3AF);
-  static const dangerBg = Color(0xFFFFF1F1);
-  static const dangerBorder = Color(0xFFFECACA);
-  static const shadow = Color(0x0C000000);
-  static const navBlue = Color(0xFF3B4A6B);    // Màu vòng tròn Bottom Nav
+  static const dangerStrong = AppTokens.dangerStrong;
+  static const border = AppTokens.border;
+  static const greenBg = AppTokens.brandLight;
+  static const muted = AppTokens.muted;
+  static const dangerBg = AppTokens.dangerBg;
+  static const dangerBorder = AppTokens.dangerBorder;
+  static const shadow = AppTokens.shadow;
+  static const navActive = AppTokens.navActive;
 }
 
 class AppTheme {
   static ThemeData get data => ThemeData(
         useMaterial3: true,
         fontFamily: 'Inter',
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.brand),
-        scaffoldBackgroundColor: Colors.white,
+        fontFamilyFallback: const ['SF Pro Text', 'Roboto'],
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppTokens.brand,
+          surface: AppTokens.surface,
+        ),
+        scaffoldBackgroundColor: AppTokens.cream,
       );
 
   static const pageGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [AppColors.cream, Colors.white],
+    colors: [AppTokens.cream, Color(0xFFFFFDF7)],
+    stops: [0.0, 0.72],
   );
 }
 
@@ -187,11 +193,11 @@ class FoodLoopBottomNav extends StatelessWidget {
           width: circleSize,
           height: circleSize,
           decoration: BoxDecoration(
-            color: AppColors.navBlue,
+            color: AppColors.navActive,
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: AppColors.navBlue.withValues(alpha: 0.4),
+                color: AppColors.navActive.withValues(alpha: 0.35),
                 blurRadius: 15,
                 spreadRadius: 4,
               ),

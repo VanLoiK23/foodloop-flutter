@@ -19,7 +19,7 @@ class HonorPosterCard extends StatelessWidget {
     required this.preventedWaste,
     required this.reducedCo2,
     required this.savedMoney,
-    this.backgroundColor = const Color(0xFFE8F5E9), // Mặc định xanh mint dịu mát
+    this.backgroundColor = AppTokens.brandLight, // Mặc định xanh mint dịu mát
     this.avatar,
   });
 
@@ -67,7 +67,7 @@ class HonorPosterCard extends StatelessWidget {
               child: Container(
                 width: 76,
                 height: 76,
-                color: const Color(0xFF283E1E), // Xanh lá thẫm thương hiệu FoodLoop
+                color: AppTokens.brand, // Xanh lá thương hiệu FoodLoop
                 child: avatar ??
                     const Center(
                       child: Icon(

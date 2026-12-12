@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-// Import file chứa FigmaColors và ProductItem
+import '../theme/app_tokens.dart';
 import 'add_product_manual.dart'; 
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -27,7 +27,7 @@ class ImportSuccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: FigmaColors.background,
+      backgroundColor: AppTokens.cream,
       body: SafeArea(
         child: Column(
           children: [
@@ -43,7 +43,7 @@ class ImportSuccessScreen extends StatelessWidget {
                           width: 80,
                           height: 80,
                           decoration: const BoxDecoration(
-                            color: FigmaColors.brand,
+                            color: AppTokens.brand,
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(Icons.check, color: Colors.white, size: 40),
@@ -64,7 +64,7 @@ class ImportSuccessScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            child: Icon(Icons.shopping_basket, color: FigmaColors.brand, size: 16),
+                            child: Icon(Icons.shopping_basket, color: AppTokens.brand, size: 16),
                           ),
                         ),
                       ],
@@ -74,13 +74,13 @@ class ImportSuccessScreen extends StatelessWidget {
                   Text(
                     'Nhập kho thành công!',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: FigmaColors.textMain),
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTokens.textPrimary),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Thực phẩm đã được cập nhật vào kho\nFoodLoop.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14, color: FigmaColors.textMuted, height: 1.4),
+                    style: TextStyle(fontSize: 14, color: AppTokens.textSecondary, height: 1.4),
                   ),
                   const SizedBox(height: 32),
 
@@ -89,7 +89,7 @@ class ImportSuccessScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: FigmaColors.border.withOpacity(0.5)),
+                      border: Border.all(color: AppTokens.border.withOpacity(0.5)),
                       boxShadow: [
                         BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 8, offset: const Offset(0, 4))
                       ],
@@ -99,14 +99,14 @@ class ImportSuccessScreen extends StatelessWidget {
                       children: [
                         Text(
                           'TÓM TẮT NHẬP KHO',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: FigmaColors.textMuted, letterSpacing: 0.5),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppTokens.textSecondary, letterSpacing: 0.5),
                         ),
                         const SizedBox(height: 16),
                         Row(
                           children: [
                             _buildIconBadge(FontAwesomeIcons.basketShopping),
                             const SizedBox(width: 12),
-                            Text('${addedProducts.length} mặt hàng đã thêm', style: TextStyle(fontSize: 14, color: FigmaColors.textMain, fontWeight: FontWeight.w500)),
+                            Text('${addedProducts.length} mặt hàng đã thêm', style: TextStyle(fontSize: 14, color: AppTokens.textPrimary, fontWeight: FontWeight.w500)),
                           ],
                         ),
                         const SizedBox(height: 16),
@@ -114,7 +114,7 @@ class ImportSuccessScreen extends StatelessWidget {
                           children: [
                             _buildIconBadge(FontAwesomeIcons.locationDot),
                             const SizedBox(width: 12),
-                            Text('Vị trí lưu trữ: Đã cập nhật', style: TextStyle(fontSize: 14, color: FigmaColors.textMain, fontWeight: FontWeight.w500)),
+                            Text('Vị trí lưu trữ: Đã cập nhật', style: TextStyle(fontSize: 14, color: AppTokens.textPrimary, fontWeight: FontWeight.w500)),
                           ],
                         ),
                       ],
@@ -124,7 +124,7 @@ class ImportSuccessScreen extends StatelessWidget {
 
                   Text(
                     'Thực phẩm vừa thêm',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: FigmaColors.textMain),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTokens.textPrimary),
                   ),
                   const SizedBox(height: 16),
                   
@@ -135,18 +135,18 @@ class ImportSuccessScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
-                      color: FigmaColors.brandLight,
+                      color: AppTokens.brandLight,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.notifications, color: FigmaColors.brand, size: 20),
+                        Icon(Icons.notifications, color: AppTokens.brand, size: 20),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             'FoodLoop sẽ nhắc bạn về hạn sử dụng theo cài đặt thông báo.',
-                            style: TextStyle(fontSize: 13, color: FigmaColors.brand, height: 1.4, fontWeight: FontWeight.w500),
+                            style: TextStyle(fontSize: 13, color: AppTokens.brand, height: 1.4, fontWeight: FontWeight.w500),
                           ),
                         ),
                       ],
@@ -159,7 +159,7 @@ class ImportSuccessScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: FigmaColors.background, 
+                color: AppTokens.cream, 
               ),
               child: SizedBox(
                 width: double.infinity,
@@ -169,7 +169,7 @@ class ImportSuccessScreen extends StatelessWidget {
                     Navigator.popUntil(context, (route) => route.isFirst);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: FigmaColors.brand,
+                    backgroundColor: AppTokens.brand,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                     elevation: 0,
@@ -188,17 +188,17 @@ class ImportSuccessScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: FigmaColors.brandLight,
+        color: AppTokens.brandLight,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: FaIcon(icon, size: 16, color: FigmaColors.brand), // <-- Dùng FaIcon
+      child: FaIcon(icon, size: 16, color: AppTokens.brand), // <-- Dùng FaIcon
     );
   }
 
   Widget _buildProductResultCard(ProductItem product) {
     int daysLeft = _calculateDaysLeft(product.expiryDate!);
     bool isExpiringSoon = daysLeft <= 3;
-    Color statusColor = isExpiringSoon ? const Color(0xFFF59E0B) : FigmaColors.brand; 
+    Color statusColor = isExpiringSoon ? AppTokens.warning : AppTokens.brand; 
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -206,7 +206,7 @@ class ImportSuccessScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: FigmaColors.border.withOpacity(0.5)),
+        border: Border.all(color: AppTokens.border.withOpacity(0.5)),
         boxShadow: [
           BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 4, offset: const Offset(0, 2))
         ],
@@ -220,23 +220,23 @@ class ImportSuccessScreen extends StatelessWidget {
               Expanded(
                 child: Text(
                   product.nameController.text,
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: FigmaColors.textMain),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTokens.textPrimary),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
               Text(
                 '${product.quantity} ${product.unit.toLowerCase()}',
-                style: TextStyle(fontSize: 13, color: FigmaColors.textMuted),
+                style: TextStyle(fontSize: 13, color: AppTokens.textSecondary),
               ),
             ],
           ),
           const SizedBox(height: 8),
           Row(
             children: [
-              FaIcon(_getLocationIcon(product.location), size: 14, color: FigmaColors.textMuted),
+              FaIcon(_getLocationIcon(product.location), size: 14, color: AppTokens.textSecondary),
               const SizedBox(width: 6),
-              Text(product.location, style: TextStyle(fontSize: 12, color: FigmaColors.textMuted)),
+              Text(product.location, style: TextStyle(fontSize: 12, color: AppTokens.textSecondary)),
             ],
           ),
           const SizedBox(height: 4),

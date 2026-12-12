@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../app_theme.dart';
 import '../services/user_session.dart';
+import '../theme/app_tokens.dart';
 
 class MN08PersonalHousehold extends StatefulWidget {
   const MN08PersonalHousehold({super.key});
@@ -22,9 +24,9 @@ class _MN08PersonalHouseholdState
 
   bool isLoading = true;
 
-  static const Color primaryColor = Color(0xFF2E7D32);
-  static const Color textColor = Color(0xFF2B3A35);
-  static const Color hintColor = Color(0xFF6B7280);
+  static const Color primaryColor = AppTokens.brand;
+  static const Color textColor = AppTokens.textPrimary;
+  static const Color hintColor = AppTokens.textSecondary;
 
   // =========================
   // LẤY UID TỪ SESSION
@@ -90,7 +92,7 @@ class _MN08PersonalHouseholdState
         SnackBar(
           content: Text(message),
           backgroundColor:
-              success ? primaryColor : Colors.redAccent,
+              success ? primaryColor : AppTokens.danger,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -241,14 +243,14 @@ class _MN08PersonalHouseholdState
         padding: const EdgeInsets.all(20),
         decoration: ShapeDecoration(
           color: isSelected
-              ? const Color(0xFFE8F5E9)
+              ? AppTokens.brandLight
               : Colors.white,
           shape: RoundedRectangleBorder(
             side: BorderSide(
               width: isSelected ? 2 : 1,
               color: isSelected
                   ? primaryColor
-                  : const Color(0xFFE5E7EB),
+                  : AppTokens.border,
             ),
             borderRadius: BorderRadius.circular(20),
           ),
@@ -332,14 +334,7 @@ class _MN08PersonalHouseholdState
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFFFF8E7),
-              Colors.white,
-            ],
-          ),
+          gradient: AppTheme.pageGradient,
         ),
         child: SafeArea(
           child: Padding(
@@ -428,13 +423,13 @@ class _MN08PersonalHouseholdState
                       const SizedBox(width: 8),
 
                       _buildDot(
-                        const Color(0xFFE5E7EB),
+                        AppTokens.border,
                       ),
 
                       const SizedBox(width: 8),
 
                       _buildDot(
-                        const Color(0xFFE5E7EB),
+                        AppTokens.border,
                       ),
                     ],
                   ),

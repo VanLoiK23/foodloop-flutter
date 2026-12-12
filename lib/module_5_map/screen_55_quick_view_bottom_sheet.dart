@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
+import '../../theme/app_tokens.dart';
 import 'models/food_post_model.dart';
 
 /// Màn 55 - Xem nhanh bài đăng (Figma Frame 5)
@@ -99,7 +100,7 @@ class Screen55QuickViewBottomSheet extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: isGiving ? const Color(0xFFE8F5E9) : const Color(0xFFFFF3E0),
+                            color: isGiving ? AppTokens.brandLight : AppTokens.warningBg,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -107,7 +108,7 @@ class Screen55QuickViewBottomSheet extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color: isGiving ? AppColors.brand : const Color(0xFFE65100),
+                              color: isGiving ? AppColors.brand : AppTokens.warningText,
                             ),
                           ),
                         ),
@@ -116,20 +117,20 @@ class Screen55QuickViewBottomSheet extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFF8E1),
+                            color: AppTokens.warningBg,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.timer_outlined, size: 12, color: Color(0xFFF57F17)),
+                              const Icon(Icons.timer_outlined, size: 12, color: AppTokens.warningText),
                               const SizedBox(width: 4),
                               Text(
                                 post.badge,
                                 style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFFF57F17),
+                                  color: AppTokens.warningText,
                                 ),
                               ),
                             ],
@@ -207,7 +208,7 @@ class Screen55QuickViewBottomSheet extends StatelessWidget {
                   ),
                   Row(
                     children: [
-                      const Icon(Icons.star, size: 13, color: Colors.amber),
+                      const Icon(Icons.star, size: 13, color: AppTokens.warning),
                       const SizedBox(width: 3),
                       Text(
                         '${post.giverRating} · ${post.giverShares} lượt chia sẻ',

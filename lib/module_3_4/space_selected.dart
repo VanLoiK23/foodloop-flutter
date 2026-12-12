@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 // import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 // import 'product_selected_bottom_sheet.dart';
 import 'space_selected_action_bottom_sheet.dart';
 // import 'virtual_refrigerator_bottom_sheet.dart';
@@ -118,7 +119,7 @@ class _SpaceSelectedState extends State<SpaceSelected> {
     if (daysLeft < 0) {
       return {'bg': AppColors.dangerStrong, 'text': Colors.white};
     } else if (daysLeft <= 3) {
-      return {'bg': const Color(0xFFF4B942), 'text': const Color(0xFF2B3A35)};
+      return {'bg': AppTokens.accent, 'text': AppTokens.textPrimary};
     } else {
       return {'bg': AppColors.greenBg, 'text': AppColors.brand};
     }
@@ -194,11 +195,11 @@ class _SpaceSelectedState extends State<SpaceSelected> {
                         },
                     );
                 }),
-                const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 48, endIndent: 20),
+                const Divider(height: 1, color: AppTokens.divider, indent: 48, endIndent: 20),
                 _bottomSheetAction(Icons.check_circle_outline, AppColors.title, 'Đã dùng hết', false, () {
                     _deleteProduct(productId, spaceName, productName, 'Đã đánh dấu dùng hết $productName');
                 }),
-                const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 48, endIndent: 20),
+                const Divider(height: 1, color: AppTokens.divider, indent: 48, endIndent: 20),
                 _bottomSheetAction(Icons.delete_outline, AppColors.dangerStrong, 'Bỏ đi', true, () {
                     _showDeleteConfirmationDialog(context, productId, spaceName, productName);
                 }),
@@ -575,9 +576,9 @@ class _SpaceSelectedState extends State<SpaceSelected> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFFF4B942), // Accent color for FAB
+        backgroundColor: AppTokens.brand,
         onPressed: () => Navigator.pushNamed(context, '/import-product'), // Navigate to add product
-        child: const Icon(Icons.add, color: AppColors.title),
+        child: const Icon(Icons.add, color: Colors.white),
       ),
       bottomNavigationBar: const FoodLoopBottomNav(currentIndex: 1),
     );

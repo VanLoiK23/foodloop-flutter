@@ -171,10 +171,10 @@ class _RescueBankCardScreenState extends State<RescueBankCardScreen> {
                       Container(
                         padding: const EdgeInsets.all(AppTokens.space14),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE8F5E9),
+                          color: AppTokens.brandLight,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: const Color(0xFFC8E6C9),
+                            color: AppTokens.brandLight,
                             width: 1.0,
                           ),
                         ),
@@ -541,7 +541,7 @@ class _RescueBankCardScreenState extends State<RescueBankCardScreen> {
         // Thẻ mô phỏng chuẩn
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xFFF0FDF4),
+            color: AppTokens.brandLight,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: AppTokens.brand,

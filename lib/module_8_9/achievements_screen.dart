@@ -204,8 +204,8 @@ class AchievementsScreen extends StatelessWidget {
                   height: 46,
                   decoration: BoxDecoration(
                     color: isUnlocked
-                        ? const Color(0xFFDCFCE7)
-                        : const Color(0xFFF1F5F9),
+                        ? AppTokens.brandLight
+                        : AppTokens.divider,
                     shape: BoxShape.circle,
                   ),
                   child: Center(

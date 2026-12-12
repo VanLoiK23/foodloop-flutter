@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app_theme.dart';
 import '../services/foodloop_firestore_service.dart';
 import '../services/user_session.dart';
+import '../theme/app_tokens.dart';
 
 class HomeDashboardRedesign extends StatefulWidget {
   const HomeDashboardRedesign({super.key});
@@ -38,15 +39,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFFFF8E7),
-              Colors.white,
-            ],
-            stops: [0.0, 0.3],
-          ),
+          gradient: AppTheme.pageGradient,
         ),
         child: SafeArea(
           child: SingleChildScrollView(
@@ -69,22 +62,21 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                             color: Colors.white,
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFFE2E8F0),
+                              color: AppTokens.border,
                             ),
                           ),
                           child: const Icon(
                             Icons.home_outlined,
                             size: 20,
-                            color: Color(0xFF2B3935),
+                            color: AppTokens.textPrimary,
                           ),
                         ),
                         const SizedBox(width: 12),
                         const Text(
                           'Trang chủ',
                           style: TextStyle(
-                            color: Color(0xFF2B3935),
+                            color: AppTokens.textPrimary,
                             fontSize: 18,
-                            fontFamily: 'Roboto',
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -108,13 +100,13 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                               color: Colors.white,
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: const Color(0xFFE2E8F0),
+                                color: AppTokens.border,
                               ),
                             ),
                             child: const Icon(
                               Icons.notifications_none,
                               size: 20,
-                              color: Color(0xFF2B3935),
+                              color: AppTokens.textPrimary,
                             ),
                           ),
                         ),
@@ -128,7 +120,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                               width: 8,
                               height: 8,
                               decoration: const BoxDecoration(
-                                color: Color(0xFFD32F2F),
+                                color: AppTokens.danger,
                                 shape: BoxShape.circle,
                               ),
                             ),
@@ -159,9 +151,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                         Text(
                           'Chào buổi sáng, $displayName!',
                           style: const TextStyle(
-                            color: Color(0xFF2B3935),
+                            color: AppTokens.textPrimary,
                             fontSize: 22,
-                            fontFamily: 'Roboto',
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -169,9 +160,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                         const Text(
                           'Đây là tình trạng thực phẩm của bạn hôm nay',
                           style: TextStyle(
-                            color: Color(0xFF6B7180),
+                            color: AppTokens.textSecondary,
                             fontSize: 14,
-                            fontFamily: 'Roboto',
                             fontWeight: FontWeight.w400,
                           ),
                         ),
@@ -206,7 +196,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                             number: '$totalCount',
                             title: 'Thực phẩm',
                             icon: Icons.kitchen,
-                            numberColor: const Color(0xFF2D7C31),
+                            numberColor: AppTokens.brand,
                             buttonText: 'Xem tủ',
                             onTapButton: () {
                               Navigator.pushNamed(
@@ -220,7 +210,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                             number: '$expiringCount',
                             title: 'Sắp hết hạn',
                             icon: Icons.warning_amber_rounded,
-                            numberColor: const Color(0xFFD32F2F),
+                            numberColor: AppTokens.danger,
                             buttonText: 'Xem',
                             onTapButton: () {
                               Navigator.pushNamed(
@@ -243,9 +233,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                       child: Text(
                         'Cần xử lý hôm nay',
                         style: TextStyle(
-                          color: Color(0xFF2B3935),
+                          color: AppTokens.textPrimary,
                           fontSize: 18,
-                          fontFamily: 'Roboto',
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -256,9 +245,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                         'Sắp xếp: Sớm nhất',
                         textAlign: TextAlign.end,
                         style: const TextStyle(
-                          color: Color(0xFF2D7C31),
+                          color: AppTokens.brand,
                           fontSize: 13,
-                          fontFamily: 'Roboto',
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -340,7 +328,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                       Navigator.pushNamed(context, '/virtual-fridge');
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2D7C31),
+                      backgroundColor: AppTokens.brand,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
@@ -354,7 +342,6 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 15,
-                            fontFamily: 'Roboto',
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -383,9 +370,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                           Text(
                             'Tiêu thụ tuần này',
                             style: TextStyle(
-                              color: Color(0xFF2B3935),
+                              color: AppTokens.textPrimary,
                               fontSize: 18,
-                              fontFamily: 'Roboto',
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -393,9 +379,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                           Text(
                             '24/10 - 30/10',
                             style: TextStyle(
-                              color: Color(0xFF6B7180),
+                              color: AppTokens.textSecondary,
                               fontSize: 13,
-                              fontFamily: 'Roboto',
                             ),
                           ),
                         ],
@@ -411,9 +396,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                           'Xem báo cáo chi tiết',
                           textAlign: TextAlign.end,
                           style: TextStyle(
-                            color: Color(0xFF2D7C31),
+                            color: AppTokens.brand,
                             fontSize: 12,
-                            fontFamily: 'Roboto',
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -454,7 +438,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                                     const Text(
                                       'ĐÃ TIÊU THỤ',
                                       style: TextStyle(
-                                        color: Color(0xFF6B7180),
+                                        color: AppTokens.textSecondary,
                                         fontSize: 11,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -463,7 +447,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                                     Text(
                                       consumedText,
                                       style: const TextStyle(
-                                        color: Color(0xFF2B3935),
+                                        color: AppTokens.textPrimary,
                                         fontSize: 16,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -474,7 +458,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                               Container(
                                 width: 1,
                                 height: 30,
-                                color: const Color(0xFFE2E8F0),
+                                color: AppTokens.border,
                               ),
                               const SizedBox(width: 16),
                               Expanded(
@@ -485,7 +469,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                                     const Text(
                                       'LÃNG PHÍ',
                                       style: TextStyle(
-                                        color: Color(0xFF6B7180),
+                                        color: AppTokens.textSecondary,
                                         fontSize: 11,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -494,7 +478,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                                     Text(
                                       wastedText,
                                       style: const TextStyle(
-                                        color: Color(0xFFD32F2F),
+                                        color: AppTokens.danger,
                                         fontSize: 16,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -515,37 +499,37 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                                 _buildBarItem(
                                   'T2',
                                   0.4,
-                                  const Color(0xFFE2E8F0),
+                                  AppTokens.border,
                                 ),
                                 _buildBarItem(
                                   'T3',
                                   0.6,
-                                  const Color(0xFFE2E8F0),
+                                  AppTokens.border,
                                 ),
                                 _buildBarItem(
                                   'T4',
                                   0.3,
-                                  const Color(0xFFE2E8F0),
+                                  AppTokens.border,
                                 ),
                                 _buildBarItem(
                                   'T5',
                                   0.8,
-                                  const Color(0xFF2D7C31),
+                                  AppTokens.brand,
                                 ),
                                 _buildBarItem(
                                   'T6',
                                   0.5,
-                                  const Color(0xFFE2E8F0),
+                                  AppTokens.border,
                                 ),
                                 _buildBarItem(
                                   'T7',
                                   1.0,
-                                  const Color(0xFFF4B942),
+                                  AppTokens.brand,
                                 ),
                                 _buildBarItem(
                                   'CN',
                                   0.6,
-                                  const Color(0xFFE2E8F0),
+                                  AppTokens.border,
                                 ),
                               ],
                             ),
@@ -565,9 +549,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                     const Text(
                       'Thao tác nhanh',
                       style: TextStyle(
-                        color: Color(0xFF2B3935),
+                        color: AppTokens.textPrimary,
                         fontSize: 18,
-                        fontFamily: 'Roboto',
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -581,7 +564,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                       icon: const Icon(
                         Icons.arrow_forward,
                         size: 18,
-                        color: Color(0xFF2B3935),
+                        color: AppTokens.textPrimary,
                       ),
                     ),
                   ],
@@ -653,11 +636,11 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                         width: double.infinity,
                         padding: const EdgeInsets.all(16),
                         decoration: ShapeDecoration(
-                          color: const Color(0xFFE8F5E9),
+                          color: AppTokens.brandLight,
                           shape: RoundedRectangleBorder(
                             side: const BorderSide(
                               width: 1,
-                              color: Color(0xFFC8E6C9),
+                              color: AppTokens.brandLight,
                             ),
                             borderRadius: BorderRadius.circular(20),
                           ),
@@ -671,13 +654,13 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                               children: const [
                                 Icon(
                                   Icons.eco,
-                                  color: Color(0xFF2D7C31),
+                                  color: AppTokens.brand,
                                   size: 24,
                                 ),
                                 Icon(
                                   Icons.arrow_forward,
                                   size: 18,
-                                  color: Color(0xFF2B3935),
+                                  color: AppTokens.textPrimary,
                                 ),
                               ],
                             ),
@@ -685,9 +668,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                             Text(
                               impactValue,
                               style: const TextStyle(
-                                color: Color(0xFF2B3935),
+                                color: AppTokens.textPrimary,
                                 fontSize: 24,
-                                fontFamily: 'Roboto',
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -695,18 +677,16 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                             const Text(
                               'Lượng thực phẩm bạn đã giảm lãng phí trong tháng này.',
                               style: TextStyle(
-                                color: Color(0xFF6B7180),
+                                color: AppTokens.textSecondary,
                                 fontSize: 13,
-                                fontFamily: 'Roboto',
                               ),
                             ),
                             const SizedBox(height: 12),
                             const Text(
                               'Cùng bảo vệ hành tinh',
                               style: TextStyle(
-                                color: Color(0xFF2D7C31),
+                                color: AppTokens.brand,
                                 fontSize: 13,
-                                fontFamily: 'Roboto',
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -756,7 +736,6 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                 style: TextStyle(
                   color: numberColor,
                   fontSize: 28,
-                  fontFamily: 'Roboto',
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -770,9 +749,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
           Text(
             title,
             style: const TextStyle(
-              color: Color(0xFF6B7180),
+              color: AppTokens.textSecondary,
               fontSize: 14,
-              fontFamily: 'Roboto',
             ),
           ),
           SizedBox(
@@ -781,7 +759,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
             child: ElevatedButton(
               onPressed: onTapButton ?? () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF2D7C31),
+                backgroundColor: AppTokens.brand,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(9999),
@@ -819,7 +797,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: AppTokens.divider,
               borderRadius: BorderRadius.circular(12),
               image: DecorationImage(
                 image: NetworkImage(imageUrl),
@@ -837,9 +815,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: Color(0xFF2B3935),
+                    color: AppTokens.textPrimary,
                     fontSize: 14,
-                    fontFamily: 'Roboto',
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -847,9 +824,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                 Text(
                   description,
                   style: const TextStyle(
-                    color: Color(0xFF6B7180),
+                    color: AppTokens.textSecondary,
                     fontSize: 12,
-                    fontFamily: 'Roboto',
                   ),
                 ),
               ],
@@ -863,7 +839,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                 vertical: 6,
               ),
               decoration: ShapeDecoration(
-                color: const Color(0xFFF4B942),
+                color: AppTokens.accent,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(9999),
                 ),
@@ -874,7 +850,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                   const Icon(
                     Icons.access_time,
                     size: 12,
-                    color: Color(0xFF2B3935),
+                    color: AppTokens.textPrimary,
                   ),
                   const SizedBox(width: 4),
                   Flexible(
@@ -883,9 +859,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Color(0xFF2B3935),
+                        color: AppTokens.textPrimary,
                         fontSize: 10,
-                        fontFamily: 'Roboto',
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -906,7 +881,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
       shape: RoundedRectangleBorder(
         side: const BorderSide(
           width: 1,
-          color: Color(0xFFE2E8F0),
+          color: AppTokens.border,
         ),
         borderRadius: BorderRadius.circular(20),
       ),
@@ -941,9 +916,8 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
         Text(
           day,
           style: const TextStyle(
-            color: Color(0xFF6B7180),
+            color: AppTokens.textSecondary,
             fontSize: 12,
-            fontFamily: 'Roboto',
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -979,7 +953,7 @@ class _QuickActionButton extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 side: const BorderSide(
                   width: 1,
-                  color: Color(0xFFE2E8F0),
+                  color: AppTokens.border,
                 ),
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -993,7 +967,7 @@ class _QuickActionButton extends StatelessWidget {
             ),
             child: Icon(
               icon,
-              color: const Color(0xFF2D7C31),
+              color: AppTokens.brand,
               size: 24,
             ),
           ),
@@ -1006,9 +980,8 @@ class _QuickActionButton extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: Color(0xFF2B3935),
+                color: AppTokens.textPrimary,
                 fontSize: 11,
-                fontFamily: 'Roboto',
                 fontWeight: FontWeight.w500,
               ),
             ),

@@ -259,10 +259,10 @@ class _RescuePaymentScreenState extends State<RescuePaymentScreen> {
                         vertical: AppTokens.space12,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE8F5E9),
+                        color: AppTokens.brandLight,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: const Color(0xFFC8E6C9),
+                          color: AppTokens.brandLight,
                           width: 1.0,
                         ),
                       ),
@@ -427,10 +427,10 @@ class _RescuePaymentScreenState extends State<RescuePaymentScreen> {
                     Container(
                       padding: const EdgeInsets.all(AppTokens.space14),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppTokens.infoBg,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: const Color(0xFFDBEAFE),
+                          color: AppTokens.infoBorder,
                           width: 1.0,
                         ),
                       ),
@@ -439,7 +439,7 @@ class _RescuePaymentScreenState extends State<RescuePaymentScreen> {
                         children: [
                           const Icon(
                             Icons.info_outline_rounded,
-                            color: Color(0xFF2563EB),
+                            color: AppTokens.info,
                             size: 22,
                           ),
                           const SizedBox(width: 12),
@@ -452,7 +452,7 @@ class _RescuePaymentScreenState extends State<RescuePaymentScreen> {
                                   style: TextStyle(
                                     fontSize: 14.0,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF1E3A8A),
+                                    color: AppTokens.infoText,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -460,7 +460,7 @@ class _RescuePaymentScreenState extends State<RescuePaymentScreen> {
                                   'Giữ chỗ còn ${_formatTimer(_secondsRemaining)}.',
                                   style: const TextStyle(
                                     fontSize: 13.0,
-                                    color: Color(0xFF1E40AF),
+                                    color: AppTokens.infoText,
                                   ),
                                 ),
                               ],

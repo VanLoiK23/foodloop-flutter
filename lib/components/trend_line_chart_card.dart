@@ -127,7 +127,7 @@ class _LineChartPainter extends CustomPainter {
     final chartHeight = size.height - bottomMargin - topMargin;
 
     final gridPaint = Paint()
-      ..color = const Color(0xFFF1F5F9)
+      ..color = AppTokens.divider
       ..strokeWidth = 1.0;
 
     final linePaint = Paint()

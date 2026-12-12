@@ -22,15 +22,15 @@ class _HonorCardScreenState extends State<HonorCardScreen> {
   int _selectedThemeIndex = 0;
 
   final List<Color> _cardThemeBackgrounds = const [
-    Color(0xFFE8F5E9), // Xanh mint dịu mát (mặc định)
-    Color(0xFFFFFFFF), // Trắng tinh tế
-    Color(0xFFF7F4E8), // Vàng kem ấm áp
+    AppTokens.brandLight, // Xanh mint dịu mát (mặc định)
+    AppTokens.surface, // Trắng tinh tế
+    AppTokens.cream, // Vàng kem chuẩn Moodboard
   ];
 
   final List<Color> _pickerDotColors = const [
-    Color(0xFF2E7D32), // Xanh lá thương hiệu
-    Color(0xFFFFFFFF), // Trắng
-    Color(0xFFF7F4E8), // Kem
+    AppTokens.brand, // Xanh lá thương hiệu
+    AppTokens.surface, // Trắng
+    AppTokens.cream, // Kem
   ];
 
   @override
@@ -122,7 +122,7 @@ class _HonorCardScreenState extends State<HonorCardScreen> {
                                     border: Border.all(
                                       color: isSelected
                                           ? AppTokens.brand
-                                          : const Color(0xFFE2E8F0),
+                                          : AppTokens.border,
                                       width: isSelected ? 2.5 : 1.5,
                                     ),
                                   ),
@@ -132,7 +132,7 @@ class _HonorCardScreenState extends State<HonorCardScreen> {
                                       color: dotColor,
                                       shape: BoxShape.circle,
                                       border: Border.all(
-                                        color: const Color(0xFFCBD5E1),
+                                        color: AppTokens.border,
                                         width: 0.8,
                                       ),
                                     ),

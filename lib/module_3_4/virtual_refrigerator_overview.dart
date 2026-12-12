@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 import 'product_selected_bottom_sheet.dart';
 import 'virtual_refrigerator_bottom_sheet.dart';
 
@@ -181,28 +182,28 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 // Danh sách các hành động
-                _bottomSheetAction(Icons.add_circle, AppColors.brand, 'Thêm không gian lưu trữ', false,
+                _bottomSheetAction(Icons.add_circle, AppTokens.brand, 'Thêm không gian lưu trữ', false,
                     () => goTo(sheetContext, '/space-add')),
-                const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 48, endIndent: 20),
-                _bottomSheetAction(Icons.person_add_outlined, Colors.blueAccent, 'Mời thêm thành viên', false,
+                const Divider(height: 1, color: AppTokens.divider, indent: 48, endIndent: 20),
+                _bottomSheetAction(Icons.person_add_outlined, AppTokens.textPrimary, 'Mời thêm thành viên', false,
                     () => goTo(sheetContext, '/invite-family')),
-                const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 48, endIndent: 20),
-                _bottomSheetAction(Icons.people_outline, Colors.blueAccent, 'Danh sách thành viên', false,
+                const Divider(height: 1, color: AppTokens.divider, indent: 48, endIndent: 20),
+                _bottomSheetAction(Icons.people_outline, AppTokens.textPrimary, 'Danh sách thành viên', false,
                     () => goTo(sheetContext, '/family-list')),
-                const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 48, endIndent: 20),
-                _bottomSheetAction(Icons.sync, AppColors.gray, 'Đồng bộ và hoạt động', false,
+                const Divider(height: 1, color: AppTokens.divider, indent: 48, endIndent: 20),
+                _bottomSheetAction(Icons.sync, AppTokens.textSecondary, 'Đồng bộ và hoạt động', false,
                     () => goTo(sheetContext, '/realtime-sync')),
-                const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 48, endIndent: 20),
-                _bottomSheetAction(Icons.calendar_today, Colors.orangeAccent, 'Lịch hạn dùng món ăn', false,
+                const Divider(height: 1, color: AppTokens.divider, indent: 48, endIndent: 20),
+                _bottomSheetAction(Icons.calendar_today, AppTokens.warning, 'Lịch hạn dùng món ăn', false,
                     () => comingSoon(sheetContext, 'Lịch hạn dùng món ăn')),
-                const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 48, endIndent: 20),
-                _bottomSheetAction(Icons.auto_awesome, Colors.purpleAccent, 'AI gợi ý món ăn từ Kho của bạn', false,
+                const Divider(height: 1, color: AppTokens.divider, indent: 48, endIndent: 20),
+                _bottomSheetAction(Icons.auto_awesome, AppTokens.brand, 'AI gợi ý món ăn từ Kho của bạn', false,
                     () => comingSoon(sheetContext, 'AI gợi ý món ăn')),
-                const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 48, endIndent: 20),
-                _bottomSheetAction(Icons.sentiment_satisfied_alt, Colors.teal, 'Kế hoạch bữa ăn', false,
+                const Divider(height: 1, color: AppTokens.divider, indent: 48, endIndent: 20),
+                _bottomSheetAction(Icons.sentiment_satisfied_alt, AppTokens.brand, 'Kế hoạch bữa ăn', false,
                     () => comingSoon(sheetContext, 'Kế hoạch bữa ăn')),
-                const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 48, endIndent: 20),
-                _bottomSheetAction(Icons.warning_amber_rounded, AppColors.dangerStrong, 'Giải quyết xung đột (1)', true,
+                const Divider(height: 1, color: AppTokens.divider, indent: 48, endIndent: 20),
+                _bottomSheetAction(Icons.warning_amber_rounded, AppTokens.danger, 'Giải quyết xung đột (1)', true,
                     () => comingSoon(sheetContext, 'Giải quyết xung đột')),
                 const SizedBox(height: 16),
               ],
@@ -335,8 +336,8 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
                                   bottom: -2,
                                   child: CircleAvatar(
                                     radius: 10,
-                                    backgroundColor: AppColors.accent,
-                                    child: Icon(Icons.add, size: 12, color: AppColors.title),
+                                    backgroundColor: AppTokens.brand,
+                                    child: Icon(Icons.add, size: 12, color: Colors.white),
                                   ),
                                 ),
                               ],
@@ -447,7 +448,7 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.navBlue,
+        backgroundColor: AppTokens.brand,
         onPressed: () => showAppSheet(context, const VirtualRefrigeratorBottomSheet()),
         child: const FaIcon(FontAwesomeIcons.plus, color: Colors.white),
       ),
@@ -522,8 +523,8 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CircleAvatar(
-              backgroundColor: const Color(0xFFEEF2FF),
-              child: FaIcon(icon, size: 16, color: AppColors.navBlue),
+              backgroundColor: AppTokens.brandLight,
+              child: FaIcon(icon, size: 16, color: AppTokens.brand),
             ),
             const Spacer(),
             Text(name, style: const TextStyle(color: AppColors.title, fontWeight: FontWeight.w700)),
@@ -605,7 +606,7 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-color: overdue ? AppColors.dangerStrong : const Color(0xFFF4B942),       
+color: overdue ? AppTokens.dangerStrong : AppTokens.accent,       
          borderRadius: BorderRadius.circular(12),
               ),
               child: Row(

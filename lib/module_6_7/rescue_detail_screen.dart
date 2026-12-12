@@ -68,7 +68,7 @@ class _RescueDetailScreenState extends State<RescueDetailScreen> {
       width: double.infinity,
       height: 160,
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9),
+        color: AppTokens.brandLight,
         borderRadius: BorderRadius.circular(16),
       ),
       child: const Center(
@@ -230,7 +230,7 @@ class _RescueDetailScreenState extends State<RescueDetailScreen> {
                               vertical: 10.0,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF1B434),
+                              color: AppTokens.accent,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Row(
@@ -238,7 +238,7 @@ class _RescueDetailScreenState extends State<RescueDetailScreen> {
                                 const Icon(
                                   Icons.access_time_rounded,
                                   size: 16,
-                                  color: Color(0xFF452200),
+                                  color: AppTokens.textPrimary,
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
@@ -246,7 +246,7 @@ class _RescueDetailScreenState extends State<RescueDetailScreen> {
                                   style: const TextStyle(
                                     fontSize: 13.5,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF452200),
+                                    color: AppTokens.textPrimary,
                                   ),
                                 ),
                               ],
@@ -347,7 +347,7 @@ class _RescueDetailScreenState extends State<RescueDetailScreen> {
                                   width: 36,
                                   height: 36,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFF3F4F6),
+                                    color: AppTokens.divider,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: const Center(
@@ -382,7 +382,7 @@ class _RescueDetailScreenState extends State<RescueDetailScreen> {
                                   width: 36,
                                   height: 36,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFE8F5E9),
+                                    color: AppTokens.brandLight,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: const Center(

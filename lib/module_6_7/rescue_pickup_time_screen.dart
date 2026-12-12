@@ -102,7 +102,7 @@ class _RescuePickupTimeScreenState extends State<RescuePickupTimeScreen> {
                             width: 48,
                             height: 48,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFE8F5E9),
+                              color: AppTokens.brandLight,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Center(
@@ -178,7 +178,7 @@ class _RescuePickupTimeScreenState extends State<RescuePickupTimeScreen> {
                               ),
                               decoration: BoxDecoration(
                                 color: isSelected
-                                    ? const Color(0xFFE8F5E9)
+                                    ? AppTokens.brandLight
                                     : Colors.white,
                                 borderRadius: BorderRadius.circular(24),
                                 border: Border.all(
@@ -257,7 +257,7 @@ class _RescuePickupTimeScreenState extends State<RescuePickupTimeScreen> {
                           child: Container(
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? const Color(0xFFE8F5E9)
+                                  ? AppTokens.brandLight
                                   : Colors.white,
                               borderRadius: BorderRadius.circular(22),
                               border: Border.all(
@@ -303,10 +303,10 @@ class _RescuePickupTimeScreenState extends State<RescuePickupTimeScreen> {
                     Container(
                       padding: const EdgeInsets.all(AppTokens.space16),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFEF3C7),
+                        color: AppTokens.warningBg,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: const Color(0xFFFDE68A),
+                          color: AppTokens.warningBorder,
                           width: 1.0,
                         ),
                       ),
@@ -315,7 +315,7 @@ class _RescuePickupTimeScreenState extends State<RescuePickupTimeScreen> {
                         children: [
                           const Icon(
                             Icons.warning_amber_rounded,
-                            color: Color(0xFFD97706),
+                            color: AppTokens.warning,
                             size: 24,
                           ),
                           const SizedBox(width: 12),
@@ -328,7 +328,7 @@ class _RescuePickupTimeScreenState extends State<RescuePickupTimeScreen> {
                                   style: TextStyle(
                                     fontSize: 14.5,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF92400E),
+                                    color: AppTokens.warningText,
                                   ),
                                 ),
                                 SizedBox(height: 4),
@@ -336,7 +336,7 @@ class _RescuePickupTimeScreenState extends State<RescuePickupTimeScreen> {
                                   'Cửa hàng sẽ chuẩn bị giỏ theo giờ bạn chọn. Vui lòng đến trước 20:00 để nhận giỏ.',
                                   style: TextStyle(
                                     fontSize: 13.0,
-                                    color: Color(0xFFB45309),
+                                    color: AppTokens.warningText,
                                     height: 1.4,
                                   ),
                                 ),

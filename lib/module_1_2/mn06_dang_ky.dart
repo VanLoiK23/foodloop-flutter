@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 // Sửa lại dòng import này cho đúng với cấu trúc dự án của bạn:
 import '../services/user_session.dart'; 
@@ -25,9 +27,9 @@ class _MN06NgK1State extends State<MN06NgK1> {
   bool _isLoading = false;
   bool _acceptedTerms = false;
 
-  static const Color primaryColor = Color(0xFF2E7D32);
-  static const Color textColor = Color(0xFF2B3A35);
-  static const Color hintColor = Color(0xFF6B7280);
+  static const Color primaryColor = AppTokens.brand;
+  static const Color textColor = AppTokens.textPrimary;
+  static const Color hintColor = AppTokens.textSecondary;
 
   @override
   void dispose() {
@@ -48,7 +50,7 @@ class _MN06NgK1State extends State<MN06NgK1> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: success ? primaryColor : Colors.redAccent,
+        backgroundColor: success ? primaryColor : AppTokens.danger,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -273,13 +275,13 @@ class _MN06NgK1State extends State<MN06NgK1> {
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(
-          color: Colors.red,
+          color: AppTokens.danger,
         ),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(
-          color: Colors.red,
+          color: AppTokens.danger,
         ),
       ),
     );
@@ -334,14 +336,7 @@ class _MN06NgK1State extends State<MN06NgK1> {
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFFFF8E7),
-              Colors.white,
-            ],
-          ),
+          gradient: AppTheme.pageGradient,
         ),
         child: SafeArea(
           child: SingleChildScrollView(
@@ -368,7 +363,7 @@ class _MN06NgK1State extends State<MN06NgK1> {
                       shape: RoundedRectangleBorder(
                         side: const BorderSide(
                           width: 1,
-                          color: Color(0xFF831212),
+                          color: AppTokens.brand,
                         ),
                         borderRadius: BorderRadius.circular(50),
                       ),

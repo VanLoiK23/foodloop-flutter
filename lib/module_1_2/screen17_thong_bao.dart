@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../app_theme.dart';
 import '../services/user_session.dart';
+import '../theme/app_tokens.dart';
 
 class Screen17ThongBao extends StatefulWidget {
   const Screen17ThongBao({super.key});
@@ -27,12 +28,11 @@ class _Screen17ThongBaoState extends State<Screen17ThongBao> {
   // MÀU SẮC
   // =========================
 
-  static const Color textColor = Color(0xFF2B3A35);
-  static const Color hintColor = Color(0xFF6B7280);
-  static const Color primaryColor = Color(0xFF2D7C31);
-  static const Color backgroundColor = Color(0xFFFFF8E7);
-  static const Color yellowColor = Color(0xFFF4B942);
-  static const Color redColor = Color(0xFFD64545);
+  static const Color textColor = AppTokens.textPrimary;
+  static const Color hintColor = AppTokens.textSecondary;
+  static const Color primaryColor = AppTokens.brand;
+  static const Color fabColor = AppTokens.brand;
+  static const Color redColor = AppTokens.danger;
 
   static const List<Map<String, dynamic>> _defaultMockNotifications = [
     {
@@ -237,15 +237,7 @@ class _Screen17ThongBaoState extends State<Screen17ThongBao> {
 
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              backgroundColor,
-              Colors.white,
-            ],
-            stops: [0.0, 0.3],
-          ),
+          gradient: AppTheme.pageGradient,
         ),
         child: SafeArea(
           child: Column(
@@ -317,7 +309,7 @@ class _Screen17ThongBaoState extends State<Screen17ThongBao> {
         width: 56,
         height: 56,
         decoration: BoxDecoration(
-          color: yellowColor,
+          color: fabColor,
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
@@ -333,7 +325,7 @@ class _Screen17ThongBaoState extends State<Screen17ThongBao> {
           },
           icon: const Icon(
             Icons.add,
-            color: textColor,
+            color: Colors.white,
             size: 28,
           ),
         ),

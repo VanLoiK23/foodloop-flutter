@@ -354,7 +354,7 @@ class _RescueMarketScreenState extends State<RescueMarketScreen> {
                             ),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? const Color(0xFFE8F5E9)
+                                  ? AppTokens.brandLight
                                   : Colors.white,
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(

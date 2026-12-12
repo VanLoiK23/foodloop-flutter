@@ -148,7 +148,7 @@ class _RescueBookingScreenState extends State<RescueBookingScreen> {
               width: 60,
               height: 60,
               decoration: const BoxDecoration(
-                color: Color(0xFFE8F5E9),
+                color: AppTokens.brandLight,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -290,7 +290,7 @@ class _RescueBookingScreenState extends State<RescueBookingScreen> {
                                   Container(
                                 width: 56,
                                 height: 56,
-                                color: const Color(0xFFE8F5E9),
+                                color: AppTokens.brandLight,
                                 child: const Icon(
                                   Icons.eco_rounded,
                                   color: AppTokens.brand,
@@ -396,7 +396,7 @@ class _RescueBookingScreenState extends State<RescueBookingScreen> {
                                   width: 36,
                                   height: 36,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFF3F4F6),
+                                    color: AppTokens.divider,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: const Center(
@@ -428,7 +428,7 @@ class _RescueBookingScreenState extends State<RescueBookingScreen> {
                                   width: 36,
                                   height: 36,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFE8F5E9),
+                                    color: AppTokens.brandLight,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: const Center(
@@ -656,10 +656,10 @@ class _RescueBookingScreenState extends State<RescueBookingScreen> {
                     Container(
                       padding: const EdgeInsets.all(AppTokens.space16),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFEF3C7),
+                        color: AppTokens.warningBg,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: const Color(0xFFFDE68A),
+                          color: AppTokens.warningBorder,
                           width: 1.0,
                         ),
                       ),
@@ -668,7 +668,7 @@ class _RescueBookingScreenState extends State<RescueBookingScreen> {
                         children: [
                           const Icon(
                             Icons.warning_amber_rounded,
-                            color: Color(0xFFD97706),
+                            color: AppTokens.warning,
                             size: 24,
                           ),
                           const SizedBox(width: 12),
@@ -681,7 +681,7 @@ class _RescueBookingScreenState extends State<RescueBookingScreen> {
                                   style: TextStyle(
                                     fontSize: 14.5,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF92400E),
+                                    color: AppTokens.warningText,
                                   ),
                                 ),
                                 SizedBox(height: 4),
@@ -689,7 +689,7 @@ class _RescueBookingScreenState extends State<RescueBookingScreen> {
                                   'Kiểm tra hạn dùng khi nhận và ưu tiên sử dụng sớm. Thành phần thực tế tùy tồn cuối ngày của cửa hàng.',
                                   style: TextStyle(
                                     fontSize: 13.0,
-                                    color: Color(0xFFB45309),
+                                    color: AppTokens.warningText,
                                     height: 1.45,
                                   ),
                                 ),

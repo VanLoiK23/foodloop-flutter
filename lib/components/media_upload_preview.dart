@@ -70,7 +70,7 @@ class MediaUploadPreview extends StatelessWidget {
       width: 64,
       height: 64,
       decoration: BoxDecoration(
-        color: const Color(0xFFD1D5DB).withValues(alpha: 0.6),
+        color: AppTokens.border.withValues(alpha: 0.7),
         borderRadius: AppTokens.radiusMd,
       ),
     );

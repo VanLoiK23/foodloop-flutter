@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
+import '../../theme/app_tokens.dart';
 
 /// Màn 55 - Bản đồ radar (Cài đặt BottomSheet - Figma Frame 4)
 class Screen55SettingsBottomSheet extends StatelessWidget {
@@ -59,7 +60,7 @@ class Screen55SettingsBottomSheet extends StatelessWidget {
 
             // Option 2: Xin lại quyền vị trí
             ListTile(
-              leading: const Icon(Icons.my_location_outlined, color: AppColors.accent),
+              leading: const Icon(Icons.my_location_outlined, color: AppTokens.brand),
               title: const Text('Xin lại quyền vị trí', style: TextStyle(fontWeight: FontWeight.w500)),
               trailing: const Icon(Icons.chevron_right, size: 20, color: AppColors.gray),
               onTap: () {

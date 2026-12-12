@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
+import '../../theme/app_tokens.dart';
 import 'models/food_post_model.dart';
 import 'services/food_service.dart';
 
@@ -288,7 +289,7 @@ class _Screen58RequestFoodState extends State<Screen58RequestFood> {
                   },
                   child: Container(
                     decoration: BoxDecoration(
-                      color: isSelected ? const Color(0xFFE8F5E9) : Colors.white,
+                      color: isSelected ? AppTokens.brandLight : Colors.white,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isSelected ? AppColors.brand : AppColors.border,
@@ -342,7 +343,7 @@ class _Screen58RequestFoodState extends State<Screen58RequestFood> {
                 maxLines: 4,
                 decoration: InputDecoration(
                   hintText: 'Nhập lời nhắn ngắn gọn, lịch sự...',
-                  hintStyle: const TextStyle(fontSize: 13, color: AppColors.muted),
+                  hintStyle: const TextStyle(fontSize: 13, color: AppTokens.textSecondary),
                   border: InputBorder.none,
                 ),
                 style: const TextStyle(fontSize: 14, color: AppColors.title, height: 1.4),
@@ -403,7 +404,7 @@ class _Screen58RequestFoodState extends State<Screen58RequestFood> {
         width: 36,
         height: 36,
         decoration: BoxDecoration(
-          color: enabled ? const Color(0xFFE8F5E9) : Colors.grey.shade100,
+          color: enabled ? AppTokens.brandLight : Colors.grey.shade100,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 import 'virtual_refrigerator_bottom_sheet.dart';
 
 class ImportProduct extends StatelessWidget {
@@ -150,13 +151,13 @@ class ImportProduct extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: AppColors.accent,
+                            color: AppTokens.brandLight,
                             borderRadius: BorderRadius.circular(100),
                           ),
                           child: Text(
                             badgeText,
                             style: const TextStyle(
-                              color: AppColors.title,
+                              color: AppTokens.brand,
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                             ),

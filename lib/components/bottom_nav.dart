@@ -85,11 +85,11 @@ class FoodLoopBottomNavComponent extends StatelessWidget {
                   width: circleSize,
                   height: circleSize,
                   decoration: BoxDecoration(
-                    color: AppTokens.navBlue,
+                    color: AppTokens.navActive,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: AppTokens.navBlue.withValues(alpha: 0.4),
+                        color: AppTokens.navActive.withValues(alpha: 0.35),
                         blurRadius: 15,
                         spreadRadius: 4,
                       ),

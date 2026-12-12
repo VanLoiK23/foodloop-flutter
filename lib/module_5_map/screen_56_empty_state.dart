@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
+import '../../theme/app_tokens.dart';
 
 /// Màn 56 - Không có kết quả phù hợp (Figma Frame 8 & 9)
 class Screen56EmptyState extends StatefulWidget {
@@ -136,11 +137,11 @@ class _Screen56EmptyStateState extends State<Screen56EmptyState> {
                       Container(
                         width: 76,
                         height: 76,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFFFFF8E7),
+                        decoration: BoxDecoration(
+                          color: AppTokens.brandLight,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.search, size: 36, color: AppColors.accent),
+                        child: const Icon(Icons.search, size: 36, color: AppTokens.brand),
                       ),
                       const SizedBox(height: 20),
                       const Text(
@@ -217,8 +218,8 @@ class _Screen56EmptyStateState extends State<Screen56EmptyState> {
 
       // Nút Floating (+)
       floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.accent,
-        foregroundColor: AppColors.title,
+        backgroundColor: AppTokens.brand,
+        foregroundColor: Colors.white,
         elevation: 3,
         shape: const CircleBorder(),
         onPressed: () {

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'dart:async';
 
 import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 import 'invite_family_bottom_sheet.dart';
 
 class InviteFamily extends StatefulWidget {
@@ -213,7 +214,7 @@ class _InviteFamilyState extends State<InviteFamily> {
                                 keyboardType: TextInputType.emailAddress,
                                 decoration: InputDecoration(
                                   hintText: 'Nhập địa chỉ email',
-                                  hintStyle: const TextStyle(color: AppColors.muted),
+                                  hintStyle: const TextStyle(color: AppTokens.textSecondary),
                                   filled: true,
                                   fillColor: AppColors.surface,
                                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -265,13 +266,13 @@ class _InviteFamilyState extends State<InviteFamily> {
                                          child: OutlinedButton(
                                             onPressed: _copyLink,
                                             style: OutlinedButton.styleFrom(
-                                                side: const BorderSide(color: AppColors.accent),
+                                                side: const BorderSide(color: AppTokens.brand),
                                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                                 minimumSize: const Size(0, 50)
                                             ),
                                             child: Text(
                                                 _isCopied ? 'Đã sao chép' : 'Sao chép liên kết', 
-                                                style: const TextStyle(color: AppColors.title, fontWeight: FontWeight.bold)
+                                                style: const TextStyle(color: AppTokens.brand, fontWeight: FontWeight.bold)
                                             ),
                                           ),
                                      ),
@@ -329,7 +330,7 @@ class _InviteFamilyState extends State<InviteFamily> {
                                          children: [
                                              Icon(Icons.qr_code_2, size: 100, color: AppColors.border), // Giả lập QR mờ mờ
                                              CircleAvatar(
-                                                 backgroundColor: AppColors.accent,
+                                                 backgroundColor: AppTokens.brand,
                                                  child: Icon(Icons.group, color: Colors.white, size: 20)
                                              )
                                          ]
@@ -364,10 +365,10 @@ class _InviteFamilyState extends State<InviteFamily> {
                       Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                              color: AppColors.accent.withOpacity(0.2),
+                              color: AppTokens.warningBg,
                               borderRadius: BorderRadius.circular(12)
                           ),
-                          child: Text('${invites.length}'.padLeft(2, '0'), style: const TextStyle(color: AppColors.accent, fontWeight: FontWeight.bold, fontSize: 12))
+                          child: Text('${invites.length}'.padLeft(2, '0'), style: const TextStyle(color: AppTokens.warningText, fontWeight: FontWeight.bold, fontSize: 12))
                       )
                     ],
                   ),

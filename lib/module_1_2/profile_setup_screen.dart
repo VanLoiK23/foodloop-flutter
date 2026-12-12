@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../app_theme.dart';
 import '../services/user_session.dart';
+import '../theme/app_tokens.dart';
 
 class Screen09ProfileSetup extends StatefulWidget {
   const Screen09ProfileSetup({super.key});
@@ -31,17 +33,13 @@ class _Screen09ProfileSetupState
   bool _isSaving = false;
   bool _isNavigating = false;
 
-  static const Color primaryColor =
-      Color(0xFF2E7D32);
+  static const Color primaryColor = AppTokens.brand;
 
-  static const Color textColor =
-      Color(0xFF2B3A35);
+  static const Color textColor = AppTokens.textPrimary;
 
-  static const Color hintColor =
-      Color(0xFF6B7280);
+  static const Color hintColor = AppTokens.textSecondary;
 
-  static const Color backgroundColor =
-      Color(0xFFFFF8E7);
+  static const Color backgroundColor = AppTokens.cream;
 
   final List<Map<String, String>> _dietOptions = [
     {
@@ -245,7 +243,7 @@ class _Screen09ProfileSetupState
                     BorderRadius.circular(12),
                 borderSide:
                     const BorderSide(
-                  color: Color(0xFFE5E7EB),
+                  color: AppTokens.border,
                 ),
               ),
               enabledBorder:
@@ -254,7 +252,7 @@ class _Screen09ProfileSetupState
                     BorderRadius.circular(12),
                 borderSide:
                     const BorderSide(
-                  color: Color(0xFFE5E7EB),
+                  color: AppTokens.border,
                 ),
               ),
               focusedBorder:
@@ -573,7 +571,7 @@ class _Screen09ProfileSetupState
           content: Text(message),
           backgroundColor:
               isError
-                  ? Colors.red.shade700
+                  ? AppTokens.danger
                   : primaryColor,
           behavior:
               SnackBarBehavior.floating,
@@ -794,7 +792,7 @@ class _Screen09ProfileSetupState
               const BorderSide(
             width: 1,
             color:
-                Color(0xFFE5E7EB),
+                AppTokens.border,
           ),
           borderRadius:
               BorderRadius.circular(
@@ -1032,19 +1030,8 @@ class _Screen09ProfileSetupState
   ) {
     return Scaffold(
       body: Container(
-        decoration:
-            const BoxDecoration(
-          gradient:
-              LinearGradient(
-            begin:
-                Alignment.topCenter,
-            end:
-                Alignment.bottomCenter,
-            colors: [
-              Color(0xFFFFF8E7),
-              Colors.white,
-            ],
-          ),
+        decoration: const BoxDecoration(
+          gradient: AppTheme.pageGradient,
         ),
         child: SafeArea(
           child: Padding(
@@ -1160,7 +1147,7 @@ class _Screen09ProfileSetupState
                         decoration:
                             const ShapeDecoration(
                           color:
-                              Color(0xFFE5E7EB),
+                              AppTokens.border,
                           shape:
                               OvalBorder(),
                         ),
@@ -1192,7 +1179,7 @@ class _Screen09ProfileSetupState
                         decoration:
                             const ShapeDecoration(
                           color:
-                              Color(0xFFE5E7EB),
+                              AppTokens.border,
                           shape:
                               OvalBorder(),
                         ),

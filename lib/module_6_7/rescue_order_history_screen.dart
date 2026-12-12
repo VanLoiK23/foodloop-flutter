@@ -118,7 +118,7 @@ class _RescueOrderHistoryScreenState extends State<RescueOrderHistoryScreen> {
                             ),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? const Color(0xFFE8F5E9)
+                                  ? AppTokens.brandLight
                                   : Colors.white,
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
@@ -339,16 +339,16 @@ class _RescueOrderHistoryScreenState extends State<RescueOrderHistoryScreen> {
     final String date = order['date'] ?? '';
     final String? note = order['note'];
 
-    Color statusBg = const Color(0xFFEFF6FF);
-    Color statusColor = const Color(0xFF1E40AF);
+    Color statusBg = AppTokens.infoBg;
+    Color statusColor = AppTokens.infoText;
     Widget statusIcon = const Icon(
       Icons.sync_rounded,
       size: 16,
-      color: Color(0xFF2563EB),
+      color: AppTokens.info,
     );
 
     if (status == 'Hoàn tất') {
-      statusBg = const Color(0xFFE8F5E9);
+      statusBg = AppTokens.brandLight;
       statusColor = AppTokens.brand;
       statusIcon = const Icon(
         Icons.check_circle_outline_rounded,
@@ -356,20 +356,20 @@ class _RescueOrderHistoryScreenState extends State<RescueOrderHistoryScreen> {
         color: AppTokens.brand,
       );
     } else if (status == 'Đã hủy') {
-      statusBg = const Color(0xFFFEF2F2);
-      statusColor = const Color(0xFFB91C1C);
+      statusBg = AppTokens.dangerBg;
+      statusColor = AppTokens.dangerStrong;
       statusIcon = const Icon(
         Icons.error_outline_rounded,
         size: 16,
-        color: Color(0xFFDC2626),
+        color: AppTokens.dangerStrong,
       );
     } else if (status == 'Đang hoàn tiền' || status == 'Chờ nhận') {
-      statusBg = const Color(0xFFEFF6FF);
-      statusColor = const Color(0xFF1E40AF);
+      statusBg = AppTokens.infoBg;
+      statusColor = AppTokens.infoText;
       statusIcon = const Icon(
         Icons.sync_rounded,
         size: 16,
-        color: Color(0xFF2563EB),
+        color: AppTokens.info,
       );
     }
 
@@ -400,7 +400,7 @@ class _RescueOrderHistoryScreenState extends State<RescueOrderHistoryScreen> {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF7F4E8),
+                  color: AppTokens.cream,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Center(

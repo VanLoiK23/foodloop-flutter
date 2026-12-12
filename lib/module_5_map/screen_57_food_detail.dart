@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
+import '../../theme/app_tokens.dart';
 import 'models/food_post_model.dart';
 import 'services/food_service.dart';
 
@@ -103,7 +104,7 @@ class Screen57FoodDetail extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.2),
+                        color: AppTokens.textPrimary.withValues(alpha: 0.78),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Row(
@@ -127,7 +128,7 @@ class Screen57FoodDetail extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.3),
+                        color: AppTokens.textPrimary.withValues(alpha: 0.78),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: const Text(
@@ -186,7 +187,7 @@ class Screen57FoodDetail extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: isGiving ? const Color(0xFFE8F5E9) : const Color(0xFFFFF3E0),
+                          color: isGiving ? AppTokens.brandLight : AppTokens.warningBg,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -194,7 +195,7 @@ class Screen57FoodDetail extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            color: isGiving ? AppColors.brand : const Color(0xFFE65100),
+                            color: isGiving ? AppColors.brand : AppTokens.warningText,
                           ),
                         ),
                       ),
@@ -202,7 +203,7 @@ class Screen57FoodDetail extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFF8E1),
+                          color: AppTokens.warningBg,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -210,7 +211,7 @@ class Screen57FoodDetail extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFFF57F17),
+                            color: AppTokens.warningText,
                           ),
                         ),
                       ),
@@ -269,7 +270,7 @@ class Screen57FoodDetail extends StatelessWidget {
                         const SizedBox(height: 2),
                         Row(
                           children: [
-                            const Icon(Icons.star, size: 14, color: Colors.amber),
+                            const Icon(Icons.star, size: 14, color: AppTokens.warning),
                             const SizedBox(width: 4),
                             Text(
                               '${post.giverRating} · ${post.giverShares} lượt chia sẻ',
@@ -283,7 +284,7 @@ class Screen57FoodDetail extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE8F5E9),
+                      color: AppTokens.brandLight,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Row(
@@ -322,7 +323,7 @@ class Screen57FoodDetail extends StatelessWidget {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE8F5E9),
+                      color: AppTokens.brandLight,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Center(

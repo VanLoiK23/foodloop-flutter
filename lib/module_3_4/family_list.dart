@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 
 class FamilyList extends StatefulWidget {
   const FamilyList({super.key});
@@ -253,10 +254,10 @@ class _FamilyListState extends State<FamilyList> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: AppColors.accent.withOpacity(0.15),
+                            color: AppTokens.brandLight,
                             borderRadius: BorderRadius.circular(12)
                           ),
-                          child: const FaIcon(FontAwesomeIcons.userGroup, size: 16, color: AppColors.accent),
+                          child: const FaIcon(FontAwesomeIcons.userGroup, size: 16, color: AppTokens.brand),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -381,10 +382,10 @@ class _FamilyListState extends State<FamilyList> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: AppColors.accent.withOpacity(0.2),
+                            color: AppTokens.brandLight,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: const Text('BẠN', style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: AppColors.accent)),
+                          child: const Text('BẠN', style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: AppTokens.brand)),
                         ),
                       ],
                     ],

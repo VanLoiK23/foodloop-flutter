@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 
 class InviteFamilyBottomSheet extends StatefulWidget {
   const InviteFamilyBottomSheet({super.key});
@@ -104,7 +105,7 @@ class _InviteFamilyBottomSheetState extends State<InviteFamilyBottomSheet> {
                               alignment: Alignment.center,
                               children: [
                                   Icon(Icons.qr_code_2, color: AppColors.gray, size: 32),
-                                  Icon(Icons.group, color: AppColors.accent, size: 12)
+                                  Icon(Icons.group, color: AppTokens.brand, size: 12)
                               ]
                           )
                       ),
@@ -132,17 +133,17 @@ class _InviteFamilyBottomSheetState extends State<InviteFamilyBottomSheet> {
                   _buildShareAppIcon(Icons.abc, 'Zalo', Colors.blue, Colors.white), // Zalo
                   _buildShareAppIcon(FontAwesomeIcons.facebookMessenger, 'Messenger', Colors.blueAccent, Colors.white),
                   _buildShareAppIcon(Icons.mail, 'Gmail', Colors.white, Colors.red),
-                  _buildShareAppIcon(Icons.bluetooth, 'Bluetooth', Colors.blue, Colors.white),
+                  _buildShareAppIcon(Icons.bluetooth, 'Bluetooth', AppTokens.brandLight, AppTokens.brand),
               ]
           ),
           const SizedBox(height: 16),
           Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                  _buildShareAppIcon(Icons.share, 'Nearby', AppColors.surface, AppColors.title),
-                  _buildShareAppIcon(Icons.chat_bubble, 'Tin nhắn', Colors.green, Colors.white),
+                  _buildShareAppIcon(Icons.share, 'Nearby', AppTokens.divider, AppTokens.textPrimary),
+                  _buildShareAppIcon(Icons.chat_bubble, 'Tin nhắn', AppTokens.brandLight, AppTokens.brand),
                   _buildShareAppIcon(FontAwesomeIcons.instagram, 'Instagram', Colors.purpleAccent, Colors.white),
-                  _buildShareAppIcon(Icons.more_horiz, 'Thêm', AppColors.surface, AppColors.gray),
+                  _buildShareAppIcon(Icons.more_horiz, 'Thêm', AppTokens.divider, AppTokens.textSecondary),
               ]
           ),
           const SizedBox(height: 24),

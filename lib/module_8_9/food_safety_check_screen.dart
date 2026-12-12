@@ -258,8 +258,8 @@ class _FoodSafetyCheckScreenState extends State<FoodSafetyCheckScreen> {
                           trailing: StatusBadge(
                             icon: Icons.schedule_rounded,
                             text: expiryText,
-                            backgroundColor: const Color(0xFFFDE68A),
-                            textColor: const Color(0xFF92400E),
+                            backgroundColor: AppTokens.warningBg,
+                            textColor: AppTokens.warningText,
                           ),
                         ),
 
@@ -305,7 +305,7 @@ class _FoodSafetyCheckScreenState extends State<FoodSafetyCheckScreen> {
                           child: LinearProgressIndicator(
                             value: progress,
                             minHeight: 5.0,
-                            backgroundColor: const Color(0xFFE2E8F0),
+                            backgroundColor: AppTokens.border,
                             valueColor: const AlwaysStoppedAnimation<Color>(
                               AppTokens.brand,
                             ),

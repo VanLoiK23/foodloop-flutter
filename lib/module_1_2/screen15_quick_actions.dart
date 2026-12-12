@@ -2,19 +2,20 @@
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 
 class Screen15 extends StatelessWidget {
   const Screen15({super.key});
 
   // =========================
-  // MÀU SẮC
+  // MÀU SẮC (Chuẩn AppTokens)
   // =========================
 
-  static const Color primaryColor = Color(0xFF2E7D32);
-  static const Color textColor = Color(0xFF2B3A35);
-  static const Color hintColor = Color(0xFF6B7280);
-  static const Color backgroundColor = Color(0xFFFFF8E7);
-  static const Color fabColor = Color(0xFFF4B942);
+  static const Color primaryColor = AppTokens.brand;
+  static const Color textColor = AppTokens.textPrimary;
+  static const Color hintColor = AppTokens.textSecondary;
+  static const Color backgroundColor = AppTokens.cream;
+  static const Color fabColor = AppTokens.brand;
 
   @override
   Widget build(BuildContext context) {
@@ -27,14 +28,7 @@ class Screen15 extends StatelessWidget {
 
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              backgroundColor,
-              Colors.white,
-            ],
-          ),
+          gradient: AppTheme.pageGradient,
         ),
         child: SafeArea(
           child: Column(
@@ -112,7 +106,7 @@ class Screen15 extends StatelessWidget {
                           child: Text(
                             'Bạn muốn làm gì?',
                             style: TextStyle(
-                              color: Color(0xFFD64545),
+                              color: textColor,
                               fontSize: 16,
                               fontFamily: 'Inter',
                               fontWeight: FontWeight.w600,
@@ -220,7 +214,7 @@ class Screen15 extends StatelessWidget {
           },
           icon: const Icon(
             Icons.add,
-            color: textColor,
+            color: Colors.white,
             size: 28,
           ),
         ),
@@ -263,7 +257,7 @@ class Screen15 extends StatelessWidget {
         shape: RoundedRectangleBorder(
           side: const BorderSide(
             width: 1,
-            color: Color(0xFFD9D9D9),
+            color: AppTokens.border,
           ),
           borderRadius: BorderRadius.circular(16),
         ),
@@ -282,7 +276,7 @@ class Screen15 extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F2),
+                  color: AppTokens.brandLight,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
@@ -356,7 +350,6 @@ class Screen15 extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 13,
-                  fontFamily: 'Roboto',
                   fontWeight: FontWeight.w700,
                 ),
               ),

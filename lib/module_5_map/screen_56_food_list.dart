@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
+import '../../theme/app_tokens.dart';
 import 'models/food_post_model.dart';
 import 'services/food_service.dart';
 
@@ -252,8 +253,8 @@ class _Screen56FoodListState extends State<Screen56FoodList> {
                         right: 20,
                         bottom: 24,
                         child: FloatingActionButton(
-                          backgroundColor: AppColors.accent,
-                          foregroundColor: AppColors.title,
+                          backgroundColor: AppTokens.brand,
+                          foregroundColor: Colors.white,
                           elevation: 3,
                           shape: const CircleBorder(),
                           onPressed: () {
@@ -313,7 +314,7 @@ class _Screen56FoodListState extends State<Screen56FoodList> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9),
+        color: AppTokens.brandLight,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.brand.withValues(alpha: 0.3)),
       ),
@@ -416,7 +417,7 @@ class _Screen56FoodListState extends State<Screen56FoodList> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: isGiving ? const Color(0xFFE8F5E9) : const Color(0xFFFFF3E0),
+                          color: isGiving ? AppTokens.brandLight : AppTokens.warningBg,
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
@@ -424,7 +425,7 @@ class _Screen56FoodListState extends State<Screen56FoodList> {
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: isGiving ? AppColors.brand : const Color(0xFFE65100),
+                            color: isGiving ? AppColors.brand : AppTokens.warningText,
                           ),
                         ),
                       ),
@@ -432,7 +433,7 @@ class _Screen56FoodListState extends State<Screen56FoodList> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFF8E1),
+                          color: AppTokens.warningBg,
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
@@ -440,7 +441,7 @@ class _Screen56FoodListState extends State<Screen56FoodList> {
                           style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFFF57F17),
+                            color: AppTokens.warningText,
                           ),
                         ),
                       ),
@@ -472,11 +473,11 @@ class _Screen56FoodListState extends State<Screen56FoodList> {
             Container(
               width: 76,
               height: 76,
-              decoration: const BoxDecoration(
-                color: Color(0xFFFFF8E7),
+              decoration: BoxDecoration(
+                color: AppTokens.brandLight,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.search, size: 36, color: AppColors.accent),
+              child: const Icon(Icons.search, size: 36, color: AppTokens.brand),
             ),
             const SizedBox(height: 20),
             const Text(

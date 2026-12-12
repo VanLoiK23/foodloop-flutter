@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 // import './mn05_login_1.dart';
 class MN02Onboarding3 extends StatelessWidget {
   const MN02Onboarding3({super.key});
@@ -8,15 +10,7 @@ class MN02Onboarding3 extends StatelessWidget {
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFFFF8E7),
-              Colors.white,
-            ],
-            stops: [0.0, 0.4],
-          ),
+          gradient: AppTheme.pageGradient,
         ),
         child: SafeArea(
           child: Column(
@@ -40,7 +34,7 @@ class MN02Onboarding3 extends StatelessWidget {
                         Text(
                           'Bỏ qua',
                           style: TextStyle(
-                            color: Color(0xFF6B7280),
+                            color: AppTokens.textSecondary,
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
                           ),
@@ -49,7 +43,7 @@ class MN02Onboarding3 extends StatelessWidget {
                         Icon(
                           Icons.chevron_right,
                           size: 18,
-                          color: Color(0xFF6B7280),
+                          color: AppTokens.textSecondary,
                         ),
                       ],
                     ),
@@ -66,7 +60,7 @@ class MN02Onboarding3 extends StatelessWidget {
                   'Chia sẻ thực phẩm với cộng đồng',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Color(0xFF2B3A35),
+                    color: AppTokens.textPrimary,
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
                     height: 1.3,
@@ -96,7 +90,7 @@ class MN02Onboarding3 extends StatelessWidget {
                   'Đưa thực phẩm dư thừa đến đúng người',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Color(0xFF6B7280),
+                    color: AppTokens.textSecondary,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                     height: 1.4,
@@ -114,7 +108,7 @@ class MN02Onboarding3 extends StatelessWidget {
                     width: 6,
                     height: 6,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFE5E7EB),
+                      color: AppTokens.border,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -123,7 +117,7 @@ class MN02Onboarding3 extends StatelessWidget {
                     width: 6,
                     height: 6,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFE5E7EB),
+                      color: AppTokens.border,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -132,7 +126,7 @@ class MN02Onboarding3 extends StatelessWidget {
                     width: 8,
                     height: 8,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF2E7D32),
+                      color: AppTokens.brand,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -153,7 +147,7 @@ class MN02Onboarding3 extends StatelessWidget {
                       Navigator.pushReplacementNamed(context, '/login');
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2E7D32),
+                      backgroundColor: AppTokens.brand,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),

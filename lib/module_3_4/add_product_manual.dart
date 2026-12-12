@@ -6,18 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart'; // Sửa: thêm import còn thiếu
 import 'package:image_picker/image_picker.dart';
 
-import 'import_success_screen.dart'; 
-
-class FigmaColors {
-  static const Color background = Color(0xFFFBF9F1);
-  static const Color brand = Color(0xFF2E7D32);
-  static const Color brandLight = Color(0xFFE8F5E9);
-  static const Color textMain = Color(0xFF1F2937);
-  static const Color textMuted = Color(0xFF6B7280);
-  static const Color border = Color(0xFFE5E7EB);
-  static const Color inputFill = Color(0xFFF9FAFB);
-  static const Color danger = Color(0xFFEF4444);
-}
+import '../theme/app_tokens.dart';
+import 'import_success_screen.dart';
 
 class ProductItem {
   TextEditingController nameController = TextEditingController();
@@ -135,7 +125,7 @@ class _AddProductManualState extends State<AddProductManual> {
           child: Wrap(
             children: [
               ListTile(
-                leading: const Icon(Icons.photo_camera, color: FigmaColors.brand),
+                leading: const Icon(Icons.photo_camera, color: AppTokens.brand),
                 title: const Text('Chụp ảnh mới'),
                 onTap: () {
                   Navigator.pop(context);
@@ -143,7 +133,7 @@ class _AddProductManualState extends State<AddProductManual> {
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.photo_library, color: FigmaColors.brand),
+                leading: const Icon(Icons.photo_library, color: AppTokens.brand),
                 title: const Text('Chọn từ thư viện'),
                 onTap: () {
                   Navigator.pop(context);
@@ -182,7 +172,7 @@ class _AddProductManualState extends State<AddProductManual> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => const Center(child: CircularProgressIndicator(color: FigmaColors.brand)),
+      builder: (context) => const Center(child: CircularProgressIndicator(color: AppTokens.brand)),
     );
 
     try {
@@ -252,14 +242,14 @@ class _AddProductManualState extends State<AddProductManual> {
 
   void _showError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: FigmaColors.danger, behavior: SnackBarBehavior.floating),
+      SnackBar(content: Text(message), backgroundColor: AppTokens.danger, behavior: SnackBarBehavior.floating),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: FigmaColors.background,
+      backgroundColor: AppTokens.cream,
       body: SafeArea(
         child: Column(
           children: [
@@ -272,8 +262,8 @@ class _AddProductManualState extends State<AddProductManual> {
                     borderRadius: BorderRadius.circular(20),
                     child: Container(
                       padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, border: Border.all(color: FigmaColors.border)),
-                      child: const Icon(Icons.arrow_back_ios_new, size: 16, color: FigmaColors.brand),
+                      decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, border: Border.all(color: AppTokens.border)),
+                      child: const Icon(Icons.arrow_back_ios_new, size: 16, color: AppTokens.brand),
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -281,8 +271,8 @@ class _AddProductManualState extends State<AddProductManual> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Thêm thực phẩm', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: FigmaColors.textMain)),
-                        Text('Nhập thông tin thực phẩm vào kho', style: TextStyle(fontSize: 12, color: FigmaColors.textMuted)),
+                        Text('Thêm thực phẩm', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTokens.textPrimary)),
+                        Text('Nhập thông tin thực phẩm vào kho', style: TextStyle(fontSize: 12, color: AppTokens.textSecondary)),
                       ],
                     ),
                   )
@@ -305,7 +295,7 @@ class _AddProductManualState extends State<AddProductManual> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Tổng: ${products.length} sản phẩm', style: const TextStyle(color: FigmaColors.textMuted, fontSize: 13)),
+                  Text('Tổng: ${products.length} sản phẩm', style: const TextStyle(color: AppTokens.textSecondary, fontSize: 13)),
                   const SizedBox(height: 12),
                   SizedBox(
                     width: double.infinity,
@@ -313,7 +303,7 @@ class _AddProductManualState extends State<AddProductManual> {
                     child: ElevatedButton(
                       onPressed: _validateAndSubmit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: FigmaColors.brand,
+                        backgroundColor: AppTokens.brand,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         elevation: 0,
@@ -346,7 +336,7 @@ class _AddProductManualState extends State<AddProductManual> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: FigmaColors.border.withOpacity(0.5)),
+        border: Border.all(color: AppTokens.border.withOpacity(0.5)),
         boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 8, offset: const Offset(0, 4))]
       ),
       child: Column(
@@ -357,15 +347,15 @@ class _AddProductManualState extends State<AddProductManual> {
             children: [
               Row(
                 children: [
-                  Text('Sản phẩm', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: index == 0 ? FigmaColors.brand : FigmaColors.textMain)),
-                  if (index == 0) const Text(' *', style: TextStyle(color: FigmaColors.danger, fontWeight: FontWeight.bold)),
+                  Text('Sản phẩm', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: index == 0 ? AppTokens.brand : AppTokens.textPrimary)),
+                  if (index == 0) const Text(' *', style: TextStyle(color: AppTokens.danger, fontWeight: FontWeight.bold)),
                 ],
               ),
               if (index > 0)
-                InkWell(onTap: () => _removeProduct(index), child: const Icon(Icons.delete_outline, color: FigmaColors.danger, size: 22))
+                InkWell(onTap: () => _removeProduct(index), child: const Icon(Icons.delete_outline, color: AppTokens.danger, size: 22))
             ],
           ),
-          const Divider(height: 24, color: FigmaColors.border),
+          const Divider(height: 24, color: AppTokens.border),
 
           _buildLabel('TÊN SẢN PHẨM'),
           Row(
@@ -383,9 +373,9 @@ class _AddProductManualState extends State<AddProductManual> {
                   height: 52,
                   width: 65,
                   decoration: BoxDecoration(
-                    color: FigmaColors.inputFill,
+                    color: AppTokens.divider,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: FigmaColors.border, width: 1.5, strokeAlign: BorderSide.strokeAlignInside),
+                    border: Border.all(color: AppTokens.border, width: 1.5, strokeAlign: BorderSide.strokeAlignInside),
                   ),
                   child: item.imageFile != null
                       ? ClipRRect(
@@ -395,9 +385,9 @@ class _AddProductManualState extends State<AddProductManual> {
                       : const Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.camera_alt_outlined, color: FigmaColors.textMuted, size: 20),
+                            Icon(Icons.camera_alt_outlined, color: AppTokens.textSecondary, size: 20),
                             SizedBox(height: 2),
-                            Text('Thêm ảnh', style: TextStyle(fontSize: 9, color: FigmaColors.textMuted)),
+                            Text('Thêm ảnh', style: TextStyle(fontSize: 9, color: AppTokens.textSecondary)),
                           ],
                         ),
                 ),
@@ -425,15 +415,15 @@ class _AddProductManualState extends State<AddProductManual> {
                     _buildLabel('SỐ LƯỢNG'),
                     Container(
                       height: 52,
-                      decoration: BoxDecoration(color: FigmaColors.inputFill, borderRadius: BorderRadius.circular(12), border: Border.all(color: FigmaColors.border)),
+                      decoration: BoxDecoration(color: AppTokens.divider, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppTokens.border)),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          IconButton(icon: const Icon(Icons.remove, color: FigmaColors.brand, size: 20), onPressed: () {
+                          IconButton(icon: const Icon(Icons.remove, color: AppTokens.brand, size: 20), onPressed: () {
                             if (item.quantity > 1) setState(() => item.quantity--);
                           }),
                           Text('${item.quantity}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                          IconButton(icon: const Icon(Icons.add, color: FigmaColors.brand, size: 20), onPressed: () => setState(() => item.quantity++)),
+                          IconButton(icon: const Icon(Icons.add, color: AppTokens.brand, size: 20), onPressed: () => setState(() => item.quantity++)),
                         ],
                       ),
                     ),
@@ -495,14 +485,14 @@ class _AddProductManualState extends State<AddProductManual> {
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(color: isSelected ? FigmaColors.brandLight : Colors.white, border: Border.all(color: isSelected ? FigmaColors.brand : FigmaColors.border), borderRadius: BorderRadius.circular(10)),
+                  decoration: BoxDecoration(color: isSelected ? AppTokens.brandLight : Colors.white, border: Border.all(color: isSelected ? AppTokens.brand : AppTokens.border), borderRadius: BorderRadius.circular(10)),
                   child: Row(
                     children: [
                       // Sửa: dùng FaIcon cho icon FontAwesome, bỏ ép kiểu `as IconData`
-                      FaIcon(loc['icon'], size: 18, color: isSelected ? FigmaColors.brand : FigmaColors.textMuted),
+                      FaIcon(loc['icon'], size: 18, color: isSelected ? AppTokens.brand : AppTokens.textSecondary),
                       const SizedBox(width: 8),
-                      Expanded(child: Text(loc['name'] as String, style: TextStyle(fontSize: 13, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal, color: isSelected ? FigmaColors.brand : FigmaColors.textMain))),
-                      if (isSelected) const Icon(Icons.check_circle, size: 16, color: FigmaColors.brand),
+                      Expanded(child: Text(loc['name'] as String, style: TextStyle(fontSize: 13, fontWeight: isSelected ? FontWeight.bold : FontWeight.normal, color: isSelected ? AppTokens.brand : AppTokens.textPrimary))),
+                      if (isSelected) const Icon(Icons.check_circle, size: 16, color: AppTokens.brand),
                     ],
                   ),
                 ),
@@ -522,13 +512,13 @@ class _AddProductManualState extends State<AddProductManual> {
         borderRadius: BorderRadius.circular(12),
         child: Container(
           height: 52,
-          decoration: BoxDecoration(color: FigmaColors.brandLight.withOpacity(0.5), borderRadius: BorderRadius.circular(12), border: Border.all(color: FigmaColors.brand.withOpacity(0.5), width: 1.5)),
+          decoration: BoxDecoration(color: AppTokens.brandLight.withOpacity(0.5), borderRadius: BorderRadius.circular(12), border: Border.all(color: AppTokens.brand.withOpacity(0.5), width: 1.5)),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(padding: const EdgeInsets.all(2), decoration: const BoxDecoration(color: FigmaColors.brand, shape: BoxShape.circle), child: const Icon(Icons.add, color: Colors.white, size: 16)),
+              Container(padding: const EdgeInsets.all(2), decoration: const BoxDecoration(color: AppTokens.brand, shape: BoxShape.circle), child: const Icon(Icons.add, color: Colors.white, size: 16)),
               const SizedBox(width: 8),
-              const Text('Thêm sản phẩm khác', style: TextStyle(color: FigmaColors.brand, fontWeight: FontWeight.bold)),
+              const Text('Thêm sản phẩm khác', style: TextStyle(color: AppTokens.brand, fontWeight: FontWeight.bold)),
             ],
           ),
         ),
@@ -537,7 +527,7 @@ class _AddProductManualState extends State<AddProductManual> {
   }
 
   Widget _buildLabel(String text) {
-    return Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(text, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: FigmaColors.textMuted, letterSpacing: 0.5)));
+    return Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(text, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppTokens.textSecondary, letterSpacing: 0.5)));
   }
 
   Widget _buildTextField({required TextEditingController controller, required String hint}) {
@@ -547,12 +537,12 @@ class _AddProductManualState extends State<AddProductManual> {
         controller: controller,
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: const TextStyle(color: FigmaColors.textMuted, fontSize: 14),
-          filled: true, fillColor: FigmaColors.inputFill,
+          hintStyle: const TextStyle(color: AppTokens.textSecondary, fontSize: 14),
+          filled: true, fillColor: AppTokens.divider,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: FigmaColors.border)),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: FigmaColors.border)),
-          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: FigmaColors.brand)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppTokens.border)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppTokens.border)),
+          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppTokens.brand)),
         ),
       ),
     );
@@ -563,13 +553,13 @@ class _AddProductManualState extends State<AddProductManual> {
       height: 52,
       child: DropdownButtonFormField<String>(
         value: value,
-        hint: Text(hint, style: const TextStyle(color: FigmaColors.textMuted, fontSize: 14)),
-        icon: const Icon(Icons.keyboard_arrow_down, color: FigmaColors.textMuted),
+        hint: Text(hint, style: const TextStyle(color: AppTokens.textSecondary, fontSize: 14)),
+        icon: const Icon(Icons.keyboard_arrow_down, color: AppTokens.textSecondary),
         decoration: InputDecoration(
-          filled: true, fillColor: FigmaColors.inputFill, contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: FigmaColors.border)),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: FigmaColors.border)),
-          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: FigmaColors.brand)),
+          filled: true, fillColor: AppTokens.divider, contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppTokens.border)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppTokens.border)),
+          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppTokens.brand)),
         ),
         items: items.map((e) => DropdownMenuItem(value: e, child: Text(e, style: const TextStyle(fontSize: 14)))).toList(),
         onChanged: onChanged,
@@ -584,11 +574,11 @@ class _AddProductManualState extends State<AddProductManual> {
       child: Container(
         height: 52,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(color: FigmaColors.inputFill, borderRadius: BorderRadius.circular(12), border: Border.all(color: FigmaColors.border)),
+        decoration: BoxDecoration(color: AppTokens.divider, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppTokens.border)),
         child: Row(
           children: [
-            Expanded(child: Text(text, style: TextStyle(fontSize: 14, color: isHighlight ? FigmaColors.textMain : FigmaColors.textMuted))),
-            FaIcon(icon, size: 18, color: isHighlight ? FigmaColors.brand : FigmaColors.textMuted),
+            Expanded(child: Text(text, style: TextStyle(fontSize: 14, color: isHighlight ? AppTokens.textPrimary : AppTokens.textSecondary))),
+            FaIcon(icon, size: 18, color: isHighlight ? AppTokens.brand : AppTokens.textSecondary),
           ],
         ),
       ),

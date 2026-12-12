@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
+import '../../theme/app_tokens.dart';
 import 'models/food_request_model.dart';
 import 'services/food_service.dart';
 
@@ -158,8 +159,8 @@ class _Screen58MyRequestState extends State<Screen58MyRequest> {
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
                           color: isCancelled
-                              ? const Color(0xFFFFEBEE)
-                              : const Color(0xFFFFF8E1),
+                              ? AppTokens.dangerBg
+                              : AppTokens.warningBg,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -169,7 +170,7 @@ class _Screen58MyRequestState extends State<Screen58MyRequest> {
                             fontWeight: FontWeight.bold,
                             color: isCancelled
                                 ? AppColors.danger
-                                : const Color(0xFFF57F17),
+                                : AppTokens.warningText,
                           ),
                         ),
                       ),
@@ -326,8 +327,8 @@ class _Screen58MyRequestState extends State<Screen58MyRequest> {
       circleColor = AppColors.danger;
       iconColor = Colors.white;
     } else if (isActive) {
-      circleColor = const Color(0xFFFFF3E0);
-      iconColor = const Color(0xFFF57F17);
+      circleColor = AppTokens.warningBg;
+      iconColor = AppTokens.warningText;
     } else {
       circleColor = Colors.grey.shade200;
       iconColor = Colors.grey.shade500;

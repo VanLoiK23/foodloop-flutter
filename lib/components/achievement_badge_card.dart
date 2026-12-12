@@ -56,8 +56,8 @@ class AchievementBadgeCard extends StatelessWidget {
                     height: 42,
                     decoration: BoxDecoration(
                       color: isUnlocked
-                          ? const Color(0xFFDCFCE7) // Xanh lục pastel dịu mắt
-                          : const Color(0xFFF1F5F9), // Xám nhạt pastel khi khóa
+                          ? AppTokens.brandLight
+                          : AppTokens.divider,
                       shape: BoxShape.circle,
                     ),
                     child: Center(
@@ -121,7 +121,7 @@ class AchievementBadgeCard extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: clampedProgress,
                   minHeight: 5.0,
-                  backgroundColor: const Color(0xFFF1F5F9),
+                  backgroundColor: AppTokens.divider,
                   valueColor: AlwaysStoppedAnimation<Color>(
                     isUnlocked
                         ? AppTokens.brand

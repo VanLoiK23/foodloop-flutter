@@ -4,40 +4,50 @@ import 'package:flutter/material.dart';
 /// Được trích xuất chuẩn xác từ Figma Design
 
 class AppTokens {
-  // --- COLORS (Màu sắc) ---
-  static const Color brand = Color(0xFF2E7D32);          // Primary Green: #2E7D32
+  // --- COLORS (Màu sắc chuẩn FoodLoop: 60% Cream - 30% Surface - 10% Primary Green) ---
+  static const Color brand = Color(0xFF2E7D32);          // 10% Primary Green: #2E7D32
   static const Color brandLight = Color(0xFFE8F5E9);     // Light Green Tint: #E8F5E9
-  static const Color accent = Color(0xFFF4B942);         // Accent Yellow: #F4B942
-  static const Color cream = Color(0xFFFCF9F2);          // App Background Cream: #FCF9F2
-  static const Color surface = Color(0xFFFFFFFF);        // White Card Surface: #FFFFFF
-  
-  static const Color title = Color(0xFF1F2937);          // Text Primary Dark: #1F2937
-  static const Color textPrimary = Color(0xFF1F2937);    // Text Primary: #1F2937
+  static const Color accent = Color(0xFFF4B942);         // Semantic / Map Highlight Yellow: #F4B942
+  static const Color cream = Color(0xFFFFF8E7);          // 60% Dominant Background Cream: #FFF8E7
+  static const Color surface = Color(0xFFFFFFFF);        // 30% White Card Surface: #FFFFFF
+
+  static const Color title = Color(0xFF2B3A35);          // Text Primary Dark: #2B3A35
+  static const Color textPrimary = Color(0xFF2B3A35);    // Text Primary: #2B3A35
   static const Color body = Color(0xFF374151);           // Text Body: #374151
   static const Color textSecondary = Color(0xFF6B7280);  // Text Subtitle / Gray: #6B7280
-  static const Color border = Color(0xFFE5E7EB);         // Border Gray: #E5E7EB
-  static const Color divider = Color(0xFFF3F4F6);        // Subtle Divider
-  
+  static const Color muted = Color(0xFF9CA3AF);          // Subtle Muted (chỉ dùng cho decor/divider không mang text chính)
+  static const Color border = Color(0xFFE2E8F0);         // Border Gray: #E2E8F0
+  static const Color divider = Color(0xFFF3F4F6);        // Subtle Divider: #F3F4F6
+  static const Color shadow = Color(0x0C000000);         // Subtle Shadow
+
+  // Success Colors (Trạng thái thành công)
+  static const Color success = Color(0xFF3E9B6A);        // Moodboard Success: #3E9B6A
+  static const Color successBg = Color(0xFFE8F5E9);      // Soft Green Background: #E8F5E9
+  static const Color successText = Color(0xFF2E7D32);    // High-contrast Green Text: #2E7D32
+
   // Alert & Danger Colors (Khối thông báo đỏ)
-  static const Color danger = Color(0xFFDC2626);         // Red Icon / Text: #DC2626
+  static const Color danger = Color(0xFFD64545);         // Moodboard Danger: #D64545
+  static const Color dangerStrong = Color(0xFFDC2626);   // High-contrast Red (>= 4.5:1 với chữ trắng): #DC2626
   static const Color dangerBg = Color(0xFFFEF2F2);       // Light Pink/Red Background: #FEF2F2
   static const Color dangerBorder = Color(0xFFFEE2E2);   // Soft Red Border: #FEE2E2
 
   // Info Colors (Khối thông báo xanh dương)
   static const Color info = Color(0xFF2563EB);           // Blue Icon / Text: #2563EB
+  static const Color infoText = Color(0xFF1E40AF);       // High-contrast Blue Text: #1E40AF
   static const Color infoBg = Color(0xFFEFF6FF);         // Light Blue Background: #EFF6FF
   static const Color infoBorder = Color(0xFFDBEAFE);     // Soft Blue Border: #DBEAFE
 
-  // Warning Colors (Khối cảnh báo vàng / cam)
-  static const Color warning = Color(0xFFD97706);        // Amber Icon / Text: #D97706
-  static const Color warningBg = Color(0xFFFEF9C3);      // Light Amber/Yellow Background: #FEF9C3
+  // Warning Colors (Khối cảnh báo vàng / hổ phách - đạt WCAG AA)
+  static const Color warning = Color(0xFFB45309);        // Amber Icon (>= 4.5:1 trên #FEF3C7): #B45309
+  static const Color warningBg = Color(0xFFFEF3C7);      // Light Amber Background: #FEF3C7
   static const Color warningBorder = Color(0xFFFDE68A);  // Soft Amber Border: #FDE68A
   static const Color warningText = Color(0xFF92400E);    // Dark Amber Text: #92400E
 
-  // Navigation Bar Colors
-  static const Color navBlue = Color(0xFF26427C);        // Highlight Tab Circle Blue
-  static const Color navBlueShadow = Color(0x4D26427C);  // Soft Shadow for Active Nav Item
-  static const Color navUnselected = Color(0xFF6B7280);  // Unselected Icon Color
+  // Navigation Bar Colors (Tuân thủ Primary Green Moodboard)
+  static const Color navActive = brand;                  // Active Tab Circle Green: #2E7D32
+  static const Color navActiveBg = brandLight;           // Soft Active Green Bg: #E8F5E9
+  static const Color navActiveShadow = Color(0x4D2E7D32); // Soft Shadow for Active Nav Item
+  static const Color navUnselected = textSecondary;      // Unselected Icon Color: #6B7280
 
   // --- SPACING (Khoảng cách) ---
   static const double space2 = 2.0;

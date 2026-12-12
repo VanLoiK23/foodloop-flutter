@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'theme/app_tokens.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({
@@ -18,11 +19,11 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  // ----- Màu theo Figma -----
-  static const Color _bg = Color(0xFFF7F4E8);
-  static const Color _ellipseColor = Color(0xFF03202A);
-  static const Color _logoColor = Color(0xFF3A4A1E);
-  static const Color _textColor = Color(0xFF2B3A35);
+  // ----- Màu chuẩn Moodboard từ AppTokens -----
+  static const Color _bg = AppTokens.cream;
+  static const Color _ellipseColor = AppTokens.textPrimary;
+  static const Color _logoColor = AppTokens.brand;
+  static const Color _textColor = AppTokens.textPrimary;
 
   // ----- Kích thước / vị trí -----
   static const double _logoSize = 80;

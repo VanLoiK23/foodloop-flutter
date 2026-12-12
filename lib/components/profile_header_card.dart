@@ -30,7 +30,7 @@ class ProfileHeaderCard extends StatelessWidget {
             child: Container(
               width: 72,
               height: 72,
-              color: const Color(0xFF283E1E), // Xanh lá đậm thương hiệu FoodLoop
+              color: AppTokens.brand, // Xanh lá thương hiệu FoodLoop
               child: avatar ??
                   const Center(
                     child: Icon(

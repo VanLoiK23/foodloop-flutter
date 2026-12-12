@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart'; // Thêm Cupertino cho Picker
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../app_theme.dart';
+import '../theme/app_tokens.dart';
 
 class SpaceEdit extends StatefulWidget {
   const SpaceEdit({super.key});
@@ -306,7 +307,7 @@ class _SpaceEditState extends State<SpaceEdit> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                          const Text('BẮT ĐẦU TỪ MẪU', style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700, fontSize: 12)),
+                          const Text('BẮT ĐẦU TỪ MẪU', style: TextStyle(color: AppTokens.textSecondary, fontWeight: FontWeight.w700, fontSize: 12)),
                           const SizedBox(height: 12),
                           GridView.count(
                             shrinkWrap: true,
@@ -338,7 +339,7 @@ class _SpaceEditState extends State<SpaceEdit> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                          const Text('THÔNG TIN', style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700, fontSize: 12)),
+                          const Text('THÔNG TIN', style: TextStyle(color: AppTokens.textSecondary, fontWeight: FontWeight.w700, fontSize: 12)),
                           const SizedBox(height: 12),
                           
                           Row(
@@ -386,7 +387,7 @@ class _SpaceEditState extends State<SpaceEdit> {
                             textInputAction: TextInputAction.done,
                             decoration: InputDecoration(
                               hintText: 'Ví dụ: Tủ lạnh phòng ngủ',
-                              hintStyle: const TextStyle(color: AppColors.muted),
+                              hintStyle: const TextStyle(color: AppTokens.textSecondary),
                               filled: true,
                               fillColor: AppColors.surface,
                               border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -409,7 +410,7 @@ class _SpaceEditState extends State<SpaceEdit> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                          const Text('XEM TRƯỚC', style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700, fontSize: 12)),
+                          const Text('XEM TRƯỚC', style: TextStyle(color: AppTokens.textSecondary, fontWeight: FontWeight.w700, fontSize: 12)),
                           const SizedBox(height: 12),
                           Container(
                               padding: const EdgeInsets.all(12),
@@ -469,10 +470,10 @@ class _SpaceEditState extends State<SpaceEdit> {
                             Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                    color: AppColors.accent.withOpacity(0.2),
+                                    color: AppTokens.warningBg,
                                     shape: BoxShape.circle
                                 ),
-                                child: const Icon(Icons.notifications_active, color: AppColors.accent, size: 16),
+                                child: const Icon(Icons.notifications_active, color: AppTokens.warning, size: 16),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -480,7 +481,7 @@ class _SpaceEditState extends State<SpaceEdit> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                         const Text('Nhắc hạn dùng', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.title)),
-                                        Text('Nhắc trước $remindDays ngày', style: const TextStyle(color: AppColors.accent, fontSize: 12, fontWeight: FontWeight.w600)),
+                                        Text('Nhắc trước $remindDays ngày', style: const TextStyle(color: AppTokens.warningText, fontSize: 12, fontWeight: FontWeight.w600)),
                                     ]
                                 )
                             ),

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
+import '../../theme/app_tokens.dart';
 import '../models/food_post_model.dart';
 
 class RadarMapWidget extends StatelessWidget {
@@ -155,18 +156,18 @@ class RadarMapWidget extends StatelessWidget {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: AppColors.accent,
+                    color: AppTokens.brand,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.accent.withOpacity(0.4),
+                        color: AppTokens.brand.withValues(alpha: 0.35),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
                     ],
                   ),
                   child: const Center(
-                    child: Icon(Icons.add, color: AppColors.title, size: 28),
+                    child: Icon(Icons.add, color: Colors.white, size: 28),
                   ),
                 ),
               ),
