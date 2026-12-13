@@ -598,7 +598,7 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
                     Expanded(
                       child: _QuickActionButton(
                         icon: Icons.search,
-                        label: 'Cùng thêm',
+                        label: 'Công thức',
                         onTap: () {
                           Navigator.pushNamed(
                               context, '/invite-family');
@@ -704,7 +704,34 @@ class _HomeDashboardRedesignState extends State<HomeDashboardRedesign> {
         ),
       ),
 
-      // 8. Bottom Navigation
+      // 8. Nút thêm sản phẩm (mở Kho gia đình + tab Thêm thực phẩm)
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: FloatingActionButton(
+            heroTag: 'home_add_fab',
+            shape: const CircleBorder(),
+            backgroundColor: AppTokens.accent,
+            elevation: 0,
+            focusElevation: 0,
+            hoverElevation: 0,
+            highlightElevation: 0,
+            disabledElevation: 0,
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                '/virtual-fridge',
+                arguments: {'openAddSheet': true},
+              );
+            },
+            child: const Icon(Icons.add, color: AppTokens.textPrimary, size: 28),
+          ),
+        ),
+      ),
+
+      // 9. Bottom Navigation
       bottomNavigationBar: const FoodLoopBottomNav(
         currentIndex: 0,
       ),

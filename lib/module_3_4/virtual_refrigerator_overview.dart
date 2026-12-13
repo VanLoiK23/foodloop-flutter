@@ -8,8 +8,39 @@ import 'product_selected_bottom_sheet.dart';
 import 'space_icon_helper.dart';
 import 'virtual_refrigerator_bottom_sheet.dart';
 
-class VirtualRefrigeratorOverview extends StatelessWidget {
-  const VirtualRefrigeratorOverview({super.key});
+class VirtualRefrigeratorOverview extends StatefulWidget {
+  final bool openAddSheet;
+
+  const VirtualRefrigeratorOverview({
+    super.key,
+    this.openAddSheet = false,
+  });
+
+  @override
+  State<VirtualRefrigeratorOverview> createState() =>
+      _VirtualRefrigeratorOverviewState();
+}
+
+class _VirtualRefrigeratorOverviewState
+    extends State<VirtualRefrigeratorOverview> {
+  bool _didCheckInitialSheet = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_didCheckInitialSheet) {
+      _didCheckInitialSheet = true;
+      final args = ModalRoute.of(context)?.settings.arguments;
+      final shouldOpenSheet = widget.openAddSheet ||
+          (args is Map && args['openAddSheet'] == true);
+      if (shouldOpenSheet) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          showAppSheet(context, const VirtualRefrigeratorBottomSheet());
+        });
+      }
+    }
+  }
 
   static const List<Map<String, dynamic>> _defaultSpaces = [
     {
@@ -459,6 +490,7 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
           width: 48,
           height: 48,
           child: FloatingActionButton(
+            heroTag: 'fridge_add_fab',
             shape: const CircleBorder(),
             backgroundColor: AppTokens.accent,
             elevation: 0,

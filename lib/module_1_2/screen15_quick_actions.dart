@@ -138,7 +138,7 @@ class Screen15 extends StatelessWidget {
                       // =========================
 
                       _buildActionCard(
-                        icon: Icons.add_box_outlined,
+                        icon: Icons.add,
                         title: 'Thêm thực phẩm thủ công',
                         description: 'Nhập thông tin món đồ',
                         buttonText: 'Thêm ngay',
@@ -154,7 +154,7 @@ class Screen15 extends StatelessWidget {
                       // =========================
 
                       _buildActionCard(
-                        icon: Icons.menu_book_outlined,
+                        icon: Icons.search,
                         title: 'Công thức Vét tủ lạnh',
                         description: 'Nấu từ thực phẩm có sẵn',
                         buttonText: 'Vào ngay',
@@ -170,7 +170,7 @@ class Screen15 extends StatelessWidget {
                       // =========================
 
                       _buildActionCard(
-                        icon: Icons.ios_share_outlined,
+                        icon: Icons.share,
                         title: 'Chia sẻ thực phẩm',
                         description: 'Cho đi món sắp hết hạn',
                         buttonText: 'Chia sẻ ngay',
