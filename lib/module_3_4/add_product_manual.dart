@@ -40,7 +40,7 @@ class _AddProductManualState extends State<AddProductManual> {
   final List<String> units = ['Hộp', 'Kg', 'Chai', 'Gói', 'Quả'];
 
   final List<Map<String, dynamic>> locations = [
-    {'name': 'Ngăn mát', 'icon': FontAwesomeIcons.temperatureLow},
+    {'name': 'Ngăn mát', 'icon': Icons.kitchen},
     {'name': 'Ngăn đông', 'icon': FontAwesomeIcons.snowflake},
     {'name': 'Tủ bếp', 'icon': FontAwesomeIcons.kitchenSet},
     {'name': 'Kho khác', 'icon': FontAwesomeIcons.boxOpen},

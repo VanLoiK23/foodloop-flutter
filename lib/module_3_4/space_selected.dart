@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 import '../theme/app_tokens.dart';
+import 'space_icon_helper.dart';
 // import 'product_selected_bottom_sheet.dart';
 import 'space_selected_action_bottom_sheet.dart';
 // import 'virtual_refrigerator_bottom_sheet.dart';
@@ -24,7 +25,7 @@ class _SpaceSelectedState extends State<SpaceSelected> {
     {'id': 'space_fridge', 'name': 'Ngăn mát'},
     {'id': 'space_freezer', 'name': 'Ngăn đông'},
     {'id': 'space_dry', 'name': 'Tủ bếp'},
-    {'id': 'space_spices', 'name': 'Gia vị'},
+    {'id': 'space_other', 'name': 'Vị trí khác'},
   ];
 
   static const List<Map<String, dynamic>> _defaultSpaceProducts = [
@@ -424,9 +425,11 @@ class _SpaceSelectedState extends State<SpaceSelected> {
                         stream: FirebaseFirestore.instance.collection('spaces').snapshots(),
                         builder: (context, spaceSnapshot) {
                              final spaceDocs = spaceSnapshot.data?.docs ?? [];
-                             final List<Map<String, dynamic>> spaceList = spaceDocs.isNotEmpty
-                                 ? spaceDocs.map((d) => {'id': d.id, ...d.data()}).toList()
-                                 : _defaultSpaceChips;
+                             final List<Map<String, dynamic>> spaceList = sortSpacesByStandardOrder(
+                               spaceDocs.isNotEmpty
+                                   ? spaceDocs.map((d) => {'id': d.id, ...d.data()}).toList()
+                                   : _defaultSpaceChips,
+                             );
 
                              return ListView(
                                 scrollDirection: Axis.horizontal,
@@ -575,10 +578,23 @@ class _SpaceSelectedState extends State<SpaceSelected> {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: AppTokens.brand,
-        onPressed: () => Navigator.pushNamed(context, '/import-product'), // Navigate to add product
-        child: const Icon(Icons.add, color: Colors.white),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: FloatingActionButton(
+            shape: const CircleBorder(),
+            backgroundColor: AppTokens.accent,
+            elevation: 0,
+            focusElevation: 0,
+            hoverElevation: 0,
+            highlightElevation: 0,
+            disabledElevation: 0,
+            onPressed: () => Navigator.pushNamed(context, '/import-product'), // Navigate to add product
+            child: const Icon(Icons.add, color: AppTokens.textPrimary, size: 28),
+          ),
+        ),
       ),
       bottomNavigationBar: const FoodLoopBottomNav(currentIndex: 1),
     );

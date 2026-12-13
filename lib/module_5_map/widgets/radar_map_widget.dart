@@ -156,18 +156,18 @@ class RadarMapWidget extends StatelessWidget {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: AppTokens.brand,
+                    color: AppTokens.accent,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: AppTokens.brand.withValues(alpha: 0.35),
+                        color: AppTokens.accent.withValues(alpha: 0.35),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
                     ],
                   ),
                   child: const Center(
-                    child: Icon(Icons.add, color: Colors.white, size: 28),
+                    child: Icon(Icons.add, color: AppTokens.textPrimary, size: 28),
                   ),
                 ),
               ),

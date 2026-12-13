@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../app_theme.dart';
 import '../theme/app_tokens.dart';
 import 'product_selected_bottom_sheet.dart';
+import 'space_icon_helper.dart';
 import 'virtual_refrigerator_bottom_sheet.dart';
 
 class VirtualRefrigeratorOverview extends StatelessWidget {
@@ -22,7 +23,7 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
       'id': 'space_freezer',
       'name': 'Ngăn đông',
       'itemCount': 3,
-      'status': 'Bảo quản tốt (-18°C)',
+      'status': 'Bảo quản tốt',
       'template': 'Ngăn đông',
     },
     {
@@ -33,8 +34,8 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
       'template': 'Tủ bếp',
     },
     {
-      'id': 'space_spices',
-      'name': 'Gia vị',
+      'id': 'space_other',
+      'name': 'Vị trí khác',
       'itemCount': 4,
       'status': 'Đầy đủ',
       'template': 'Vị trí khác',
@@ -117,18 +118,8 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
   }
 
   // Lấy icon chuẩn cho không gian
-  IconData _getIconForTemplate(String template) {
-    switch (template) {
-      case 'Ngăn đông':
-        return FontAwesomeIcons.snowflake;
-      case 'Tủ bếp':
-        return FontAwesomeIcons.kitchenSet;
-      case 'Ngăn mát':
-        return FontAwesomeIcons.temperatureLow;
-      case 'Vị trí khác':
-      default:
-        return FontAwesomeIcons.locationDot;
-    }
+  IconData _getIconForTemplate(String template, {String fallbackName = ''}) {
+    return getIconForSpaceTemplate(template, fallbackName: fallbackName);
   }
 
   // HÀM HIỂN THỊ BOTTOM SHEET "KHO GIA ĐÌNH" THEO THIẾT KẾ
@@ -268,9 +259,11 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
                 stream: _spaces(),
                 builder: (context, spaceSnap) {
                   final spaceDocs = spaceSnap.data?.docs ?? [];
-                  final List<Map<String, dynamic>> spaceItems = spaceDocs.isNotEmpty
-                      ? spaceDocs.map((doc) => {'id': doc.id, ...doc.data()}).toList()
-                      : _defaultSpaces;
+                  final List<Map<String, dynamic>> spaceItems = sortSpacesByStandardOrder(
+                    spaceDocs.isNotEmpty
+                        ? spaceDocs.map((doc) => {'id': doc.id, ...doc.data()}).toList()
+                        : _defaultSpaces,
+                  );
 
                   return ListView(
                     padding: const EdgeInsets.fromLTRB(24, 16, 24, 100),
@@ -368,18 +361,31 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
                           itemBuilder: (context, index) {
                             final data = spaceItems[index];
                             final id = data['id']?.toString() ?? 'space_$index';
-                            final iconTemplate = _getIconForTemplate(data['template']?.toString() ?? '');
-                            final status = data['status']?.toString() ?? '';
-                            final isWarning = status.toLowerCase().contains('hết hạn');
+                            final name = data['name']?.toString() ?? 'Không gian';
+                            final template = data['template']?.toString() ?? '';
+                            final iconTemplate = _getIconForTemplate(
+                              template,
+                              fallbackName: name,
+                            );
+                            final itemCount = (data['itemCount'] is num)
+                                ? (data['itemCount'] as num).toInt()
+                                : 0;
+                            final statusDisplay = resolveSpaceStatusBadge(
+                              spaceName: name,
+                              template: template,
+                              rawStatus: data['status']?.toString() ?? '',
+                              itemCount: itemCount,
+                              products: productItems,
+                            );
 
                             return _spaceCard(
                               context,
                               id,
-                              data['name']?.toString() ?? 'Không gian',
-                              '${data['itemCount'] ?? 0} món',
-                              status,
+                              name,
+                              '$itemCount món',
+                              statusDisplay.text,
                               iconTemplate,
-                              isWarning,
+                              statusDisplay.isWarning,
                             );
                           },
                         ),
@@ -447,10 +453,23 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: AppTokens.brand,
-        onPressed: () => showAppSheet(context, const VirtualRefrigeratorBottomSheet()),
-        child: const FaIcon(FontAwesomeIcons.plus, color: Colors.white),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: FloatingActionButton(
+            shape: const CircleBorder(),
+            backgroundColor: AppTokens.accent,
+            elevation: 0,
+            focusElevation: 0,
+            hoverElevation: 0,
+            highlightElevation: 0,
+            disabledElevation: 0,
+            onPressed: () => showAppSheet(context, const VirtualRefrigeratorBottomSheet()),
+            child: const Icon(Icons.add, color: AppTokens.textPrimary, size: 28),
+          ),
+        ),
       ),
       bottomNavigationBar: const FoodLoopBottomNav(currentIndex: 1),
     );
@@ -539,6 +558,8 @@ class VirtualRefrigeratorOverview extends StatelessWidget {
                 ),
                 child: Text(
                   badge,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: warning ? AppColors.dangerStrong : AppColors.brand,
                     fontSize: 10,

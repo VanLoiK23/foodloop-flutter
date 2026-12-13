@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../app_theme.dart';
+import 'space_icon_helper.dart';
 import 'space_selected_action_bottom_sheet.dart';
 
 class StorageSpaceSelection extends StatelessWidget {
@@ -34,10 +35,10 @@ class StorageSpaceSelection extends StatelessWidget {
       'status': 'Khô ráo',
     },
     {
-      'id': 'space_spices',
-      'name': 'Gia vị',
+      'id': 'space_other',
+      'name': 'Vị trí khác',
       'template': 'Vị trí khác',
-      'note': 'Kệ gia vị góc bếp',
+      'note': 'Kệ gia vị và các vật dụng khác',
       'itemCount': 4,
       'status': 'Đầy đủ',
     },
@@ -46,23 +47,17 @@ class StorageSpaceSelection extends StatelessWidget {
   // Sửa: thêm generic đầy đủ để doc.data() là Map<String, dynamic> (không còn Object?)
   Stream<QuerySnapshot<Map<String, dynamic>>> _spaces() {
     if (!firebaseReady) return const Stream.empty();
-    // Khuyến nghị: có thể thêm .orderBy('createdAt') để sắp xếp danh sách theo thời gian tạo
-    return FirebaseFirestore.instance.collection('spaces').orderBy('createdAt').snapshots();
+    return FirebaseFirestore.instance.collection('spaces').snapshots();
+  }
+
+  Stream<QuerySnapshot<Map<String, dynamic>>> _products() {
+    if (!firebaseReady) return const Stream.empty();
+    return FirebaseFirestore.instance.collection('products').snapshots();
   }
   
   // Hàm chuyển đổi String template thành Icon tương ứng
-  IconData _getIconForTemplate(String template) {
-    switch (template) {
-      case 'Ngăn đông':
-        return FontAwesomeIcons.snowflake;
-      case 'Tủ bếp':
-        return FontAwesomeIcons.kitchenSet;
-      case 'Ngăn mát':
-        return FontAwesomeIcons.temperatureLow;
-      case 'Vị trí khác':
-      default:
-        return FontAwesomeIcons.locationDot;
-    }
+  IconData _getIconForTemplate(String template, {String fallbackName = ''}) {
+    return getIconForSpaceTemplate(template, fallbackName: fallbackName);
   }
 
   @override
@@ -73,10 +68,18 @@ class StorageSpaceSelection extends StatelessWidget {
         child: SafeArea(
           // Sửa: StreamBuilder dùng generic đầy đủ khớp với _spaces()
           child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-            stream: _spaces(),
-            builder: (context, snapshot) {
-              final spaces = snapshot.data?.docs ?? [];
-              return ListView(
+            stream: _products(),
+            builder: (context, productSnap) {
+              final productDocs = productSnap.data?.docs ?? [];
+              final List<Map<String, dynamic>> productItems = productDocs
+                  .map((doc) => {'id': doc.id, ...doc.data()})
+                  .toList();
+
+              return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                stream: _spaces(),
+                builder: (context, snapshot) {
+                  final spaces = snapshot.data?.docs ?? [];
+                  return ListView(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
                 children: [
                   Row(
@@ -151,30 +154,43 @@ class StorageSpaceSelection extends StatelessWidget {
                       ),
                     )
                   else ...() {
-                    final List<Map<String, dynamic>> spacesList = spaces.isNotEmpty
-                        ? spaces.map((doc) => {'id': doc.id, ...doc.data()}).toList()
-                        : _defaultSpaces;
+                    final List<Map<String, dynamic>> spacesList = sortSpacesByStandardOrder(
+                      spaces.isNotEmpty
+                          ? spaces.map((doc) => {'id': doc.id, ...doc.data()}).toList()
+                          : _defaultSpaces,
+                    );
 
                     return spacesList.map((data) {
                       final id = data['id']?.toString() ?? 'space_item';
                       final spaceName = data['name']?.toString() ?? 'Không gian';
+                      final template = data['template']?.toString() ?? '';
                       // Lấy icon tương ứng dựa trên template
-                      final iconTemplate = _getIconForTemplate(data['template']?.toString() ?? '');
+                      final iconTemplate = _getIconForTemplate(
+                        template,
+                        fallbackName: spaceName,
+                      );
                       // Lấy note (ghi chú) để hiển thị làm mô tả nhỏ
                       final note = data['note']?.toString() ?? '';
-                      // Logic xác định trạng thái cảnh báo (warning) nếu status nhắc đến sự cố hoặc quá hạn
-                      final status = data['status']?.toString() ?? '';
-                      final isWarning = status.toLowerCase().contains('hết hạn') || status.toLowerCase().contains('quá hạn');
+                      final itemCount = (data['itemCount'] is num)
+                          ? (data['itemCount'] as num).toInt()
+                          : 0;
+                      final statusDisplay = resolveSpaceStatusBadge(
+                        spaceName: spaceName,
+                        template: template,
+                        rawStatus: data['status']?.toString() ?? '',
+                        itemCount: itemCount,
+                        products: productItems,
+                      );
 
                       return _space(
                         context,
                         id,
                         spaceName,
                         note, // Truyền Note vào làm description
-                        '${data['itemCount'] ?? 0} món đang lưu trữ',
-                        status,
+                        '$itemCount món đang lưu trữ',
+                        statusDisplay.text,
                         iconTemplate,
-                        isWarning,
+                        statusDisplay.isWarning,
                       );
                     });
                   }(),
@@ -196,6 +212,8 @@ class StorageSpaceSelection extends StatelessWidget {
                     style: TextStyle(color: AppColors.gray, fontSize: 12),
                   ),
                 ],
+              );
+                },
               );
             },
           ),

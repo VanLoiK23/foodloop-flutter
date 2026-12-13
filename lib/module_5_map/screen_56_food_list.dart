@@ -252,20 +252,24 @@ class _Screen56FoodListState extends State<Screen56FoodList> {
                       Positioned(
                         right: 20,
                         bottom: 24,
-                        child: FloatingActionButton(
-                          backgroundColor: AppTokens.brand,
-                          foregroundColor: Colors.white,
-                          elevation: 3,
-                          shape: const CircleBorder(),
-                          onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Đăng thực phẩm mới lên cộng đồng'),
-                                backgroundColor: AppColors.brand,
-                              ),
-                            );
-                          },
-                          child: const Icon(Icons.add, size: 28),
+                        child: SizedBox(
+                          width: 48,
+                          height: 48,
+                          child: FloatingActionButton(
+                            backgroundColor: AppTokens.accent,
+                            foregroundColor: AppTokens.textPrimary,
+                            elevation: 3,
+                            shape: const CircleBorder(),
+                            onPressed: () {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Đăng thực phẩm mới lên cộng đồng'),
+                                  backgroundColor: AppColors.brand,
+                                ),
+                              );
+                            },
+                            child: const Icon(Icons.add, size: 28),
+                          ),
                         ),
                       ),
                     ],

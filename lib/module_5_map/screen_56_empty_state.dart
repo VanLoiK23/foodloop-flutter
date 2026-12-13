@@ -217,17 +217,21 @@ class _Screen56EmptyStateState extends State<Screen56EmptyState> {
       ),
 
       // Nút Floating (+)
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: AppTokens.brand,
-        foregroundColor: Colors.white,
-        elevation: 3,
-        shape: const CircleBorder(),
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Đăng thực phẩm mới lên cộng đồng')),
-          );
-        },
-        child: const Icon(Icons.add, size: 28),
+      floatingActionButton: SizedBox(
+        width: 48,
+        height: 48,
+        child: FloatingActionButton(
+          backgroundColor: AppTokens.accent,
+          foregroundColor: AppTokens.textPrimary,
+          elevation: 3,
+          shape: const CircleBorder(),
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Đăng thực phẩm mới lên cộng đồng')),
+            );
+          },
+          child: const Icon(Icons.add, size: 28),
+        ),
       ),
       bottomNavigationBar: const FoodLoopBottomNav(currentIndex: 2),
     );

@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../app_theme.dart';
 import '../theme/app_tokens.dart';
+import 'space_icon_helper.dart';
 
 class SpaceAdd extends StatefulWidget {
   const SpaceAdd({super.key});
@@ -261,17 +262,7 @@ class _SpaceAddState extends State<SpaceAdd> {
   }
 
   IconData _getIconForTemplate(String templateStr) {
-    switch (templateStr) {
-      case 'Ngăn đông':
-        return FontAwesomeIcons.snowflake;
-      case 'Tủ bếp':
-        return FontAwesomeIcons.kitchenSet;
-      case 'Vị trí khác':
-        return FontAwesomeIcons.locationDot;
-      case 'Ngăn mát':
-      default:
-        return FontAwesomeIcons.temperatureLow;
-    }
+    return getIconForSpaceTemplate(templateStr, fallbackName: nameController.text);
   }
 
   @override
@@ -337,7 +328,7 @@ class _SpaceAddState extends State<SpaceAdd> {
                             crossAxisSpacing: 8,
                             childAspectRatio: 1.8,
                             children: [
-                              _templateCard('Ngăn mát', 'Rau, sữa, thịt cá tươi', FontAwesomeIcons.temperatureLow),
+                              _templateCard('Ngăn mát', 'Rau, sữa, thịt cá tươi', Icons.kitchen),
                               _templateCard('Ngăn đông', 'Đồ đông lạnh', FontAwesomeIcons.snowflake),
                               _templateCard('Tủ bếp', 'Đồ khô, gia vị', FontAwesomeIcons.kitchenSet),
                               _templateCard('Vị trí khác', 'Tùy chỉnh', FontAwesomeIcons.locationDot),

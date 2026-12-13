@@ -849,7 +849,7 @@ class _Screen17ThongBaoState extends State<Screen17ThongBao> {
                     ),
                     decoration:
                         BoxDecoration(
-                      color: yellowColor,
+                      color: AppTokens.warningBg,
                       borderRadius:
                           BorderRadius.circular(12),
                     ),
@@ -860,14 +860,14 @@ class _Screen17ThongBaoState extends State<Screen17ThongBao> {
                         const Icon(
                           Icons.access_time,
                           size: 12,
-                          color: textColor,
+                          color: AppTokens.warningText,
                         ),
                         const SizedBox(width: 4),
                         Text(
                           status,
                           style:
                               const TextStyle(
-                            color: textColor,
+                            color: AppTokens.warningText,
                             fontSize: 12,
                             fontFamily: 'Inter',
                             fontWeight:

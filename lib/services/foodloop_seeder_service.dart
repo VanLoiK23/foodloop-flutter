@@ -14,9 +14,100 @@ class FoodLoopSeederService {
       if (snap.docs.isEmpty) {
         debugPrint('Firestore trống, tự động nạp dữ liệu mẫu ban đầu...');
         await seedAll();
+      } else {
+        await _migrateLegacySeededSpaces();
       }
     } catch (e) {
       debugPrint('Kiểm tra Firestore seed: $e');
+    }
+  }
+
+  static Future<void> _migrateLegacySeededSpaces() async {
+    try {
+      final tuKhoSnap = await _firestore.collection('spaces').doc('space_tu_kho').get();
+      final nganMatSnap = await _firestore.collection('spaces').doc('space_ngan_mat').get();
+      final keBepSnap = await _firestore.collection('spaces').doc('space_ke_bep').get();
+
+      final hasLegacyTuKho = tuKhoSnap.exists;
+      final hasLegacyNganMat = nganMatSnap.exists &&
+          (nganMatSnap.data()?['status'] == 'ĐANG SỬ DỤNG' ||
+              nganMatSnap.data()?['template'] == 'Tủ lạnh');
+
+      if (!hasLegacyTuKho && !hasLegacyNganMat) return;
+
+      final batch = _firestore.batch();
+      if (hasLegacyTuKho) {
+        batch.delete(_firestore.collection('spaces').doc('space_tu_kho'));
+      }
+      if (keBepSnap.exists &&
+          (keBepSnap.data()?['status'] == 'ĐANG SỬ DỤNG' ||
+              keBepSnap.data()?['template'] == 'Kệ bếp')) {
+        batch.delete(_firestore.collection('spaces').doc('space_ke_bep'));
+      }
+
+      final standardSpaces = [
+        {
+          'id': 'space_ngan_mat',
+          'name': 'Ngăn mát',
+          'template': 'Ngăn mát',
+          'note': 'Nhiệt độ 4°C, bảo quản rau củ và sữa',
+          'remindDays': 3,
+          'itemCount': nganMatSnap.data()?['itemCount'] ?? 6,
+          'status': 'Có món sắp hết hạn',
+        },
+        {
+          'id': 'space_ngan_dong',
+          'name': 'Ngăn đông',
+          'template': 'Ngăn đông',
+          'note': 'Nhiệt độ -18°C, bảo quản thịt cá',
+          'remindDays': 7,
+          'itemCount': 4,
+          'status': 'Bảo quản tốt',
+        },
+        {
+          'id': 'space_tu_bep',
+          'name': 'Tủ bếp',
+          'template': 'Tủ bếp',
+          'note': 'Nhiệt độ phòng, bảo quản đồ khô',
+          'remindDays': 14,
+          'itemCount': 5,
+          'status': 'Khô ráo',
+        },
+        {
+          'id': 'space_vi_tri_khac',
+          'name': 'Vị trí khác',
+          'template': 'Vị trí khác',
+          'note': 'Kệ gia vị và các vật dụng khác',
+          'remindDays': 5,
+          'itemCount': 3,
+          'status': 'Đầy đủ',
+        },
+      ];
+
+      for (final s in standardSpaces) {
+        final docRef = _firestore.collection('spaces').doc(s['id'] as String);
+        batch.set(
+          docRef,
+          {
+            ...s,
+            'createdAt': FieldValue.serverTimestamp(),
+          },
+          SetOptions(merge: true),
+        );
+      }
+
+      final legacyProducts = await _firestore
+          .collection('products')
+          .where('space', isEqualTo: 'Kệ bếp')
+          .get();
+      for (final p in legacyProducts.docs) {
+        batch.update(p.reference, {'space': 'Tủ bếp'});
+      }
+
+      await batch.commit();
+      debugPrint('Đã đồng bộ lại 4 không gian lưu trữ chuẩn.');
+    } catch (e) {
+      debugPrint('Migration không gian lưu trữ: $e');
     }
   }
 
@@ -149,38 +240,38 @@ class FoodLoopSeederService {
         {
           'id': 'space_ngan_mat',
           'name': 'Ngăn mát',
-          'template': 'Tủ lạnh',
-          'note': 'Rau củ, trứng sữa và thực phẩm dùng trong tuần',
+          'template': 'Ngăn mát',
+          'note': 'Nhiệt độ 4°C, bảo quản rau củ và sữa',
           'remindDays': 3,
           'itemCount': 6,
-          'status': 'ĐANG SỬ DỤNG',
+          'status': 'Có món sắp hết hạn',
         },
         {
           'id': 'space_ngan_dong',
           'name': 'Ngăn đông',
-          'template': 'Tủ đông',
-          'note': 'Thịt heo, bò, hải sản và đồ đông lạnh',
+          'template': 'Ngăn đông',
+          'note': 'Nhiệt độ -18°C, bảo quản thịt cá',
           'remindDays': 7,
           'itemCount': 4,
-          'status': 'ĐANG SỬ DỤNG',
+          'status': 'Bảo quản tốt',
         },
         {
-          'id': 'space_tu_kho',
-          'name': 'Tủ khô',
-          'template': 'Tủ khô',
-          'note': 'Mì gói, ngũ cốc, đồ hộp và gia vị khô',
+          'id': 'space_tu_bep',
+          'name': 'Tủ bếp',
+          'template': 'Tủ bếp',
+          'note': 'Nhiệt độ phòng, bảo quản đồ khô',
           'remindDays': 14,
           'itemCount': 5,
-          'status': 'ĐANG SỬ DỤNG',
+          'status': 'Khô ráo',
         },
         {
-          'id': 'space_ke_bep',
-          'name': 'Kệ bếp',
-          'template': 'Kệ bếp',
-          'note': 'Hành tây, tỏi, khoai tây và trái cây',
+          'id': 'space_vi_tri_khac',
+          'name': 'Vị trí khác',
+          'template': 'Vị trí khác',
+          'note': 'Kệ gia vị và các vật dụng khác',
           'remindDays': 5,
           'itemCount': 3,
-          'status': 'ĐANG SỬ DỤNG',
+          'status': 'Đầy đủ',
         },
       ];
 
@@ -262,7 +353,7 @@ class FoodLoopSeederService {
           'category': 'Rau củ',
           'quantity': 500,
           'unit': 'g',
-          'space': 'Kệ bếp',
+          'space': 'Tủ bếp',
           'expiry': '05/11/2026',
           'purchased': '01/11/2026',
           'noExpiry': false,
